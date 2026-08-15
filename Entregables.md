@@ -61,7 +61,7 @@ El sistema SportHub contempla tres actores principales:
 
 **Diagrama de casos de uso inicial**
 
-[INSERTAR AQUÍ LA IMAGEN DEL DIAGRAMA DE CASOS DE USO]
+<img width="1326" height="1600" alt="DIagrama de casos de uso" src="https://github.com/user-attachments/assets/96f4f81d-428c-40f5-b9a2-5470e99b5900" />
 
 ---
 
@@ -96,7 +96,7 @@ También se representan las relaciones de herencia entre los diferentes tipos de
 
 **Diagrama de clases inicial**
 
-[INSERTAR AQUÍ LA IMAGEN DEL DIAGRAMA DE CLASES]
+<img width="1600" height="696" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/c3e186c2-9385-4469-b1ed-7f200f815d99" />
 
 ---
 
