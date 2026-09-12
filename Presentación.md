@@ -1,72 +1,91 @@
-# SportHub
+# Presentación del proyecto
 
-## Presentación del proyecto
+**SportHub · Descubre, reserva y conecta**
 
-**SportHub** es una aplicación móvil multiusuario que busca centralizar el descubrimiento, comparación y reserva de actividades deportivas y de bienestar, como canchas, gimnasios, academias y clases grupales.
+## ¿Qué es SportHub?
 
-El proyecto también incorpora una capa social y comunitaria. Uno de sus principales diferenciadores es el **marcador en vivo para partidos de pádel y tenis**, permitiendo integrar en una misma aplicación la experiencia de reservar una cancha, jugar el partido, registrar el marcador y conservar el historial de resultados.
+SportHub es una aplicación móvil que reúne el descubrimiento y la reserva de actividades deportivas y de bienestar con herramientas de comunicación entre personas y establecimientos. Permitirá consultar servicios, disponibilidad y condiciones, solicitar reservas y organizar actividades mediante conversaciones y comunidades privadas.
 
-## Información del equipo
+La propuesta inicia en Bogotá para personas de 18 años en adelante. Su diseño contempla organizar la oferta por ubicación para permitir su extensión a otras ciudades y pueblos.
 
-### Nombre del equipo
+## Problema que buscamos resolver
 
-**Sportec**
+Organizar una actividad puede exigir consultar distintos sitios, contactar establecimientos por separado y coordinar a los participantes por otros canales. Esto dificulta comparar horarios y condiciones, conocer la disponibilidad y mantener organizada la información de la reserva.
 
-### Nombre del proyecto
+Cuando una persona no puede asistir, también necesita una forma clara de cancelar o transferir su reserva bajo las condiciones del establecimiento. SportHub busca reunir esas interacciones en una experiencia común.
 
-**SportHub**
+Estas necesidades constituyen la hipótesis de problema del proyecto; no se presentan como resultados de un estudio de mercado.
 
-## Integrantes
+## Objetivo general
 
-### Diego Fernando Zabala
+Diseñar y desarrollar una aplicación Android multiusuario que facilite el descubrimiento y la gestión de reservas deportivas y de bienestar, integrando comunicación, comunidades privadas y transferencia de reservas, con interfaces diferenciadas por rol.
 
-**Foto:**  
-[Insertar foto de Diego Fernando Zabala]
+## Objetivos específicos
 
-**Mini biografía:**  
-[Escribir aquí una breve descripción de Diego Fernando Zabala, su formación, intereses y participación dentro del proyecto.]
-
-### Juan Carlos Santamaria
-
-**Foto:**  
-[Insertar foto de Juan Carlos Santamaria]
-
-**Mini biografía:**  
-Juan Carlos Santamaria es estudiante de **Ingeniería de Sistemas en la Pontificia Universidad Javeriana**. Se caracteriza por su capacidad para trabajar en equipo, su paciencia y su disposición para comprender y apoyar a los demás durante el desarrollo de proyectos. Cuenta con buenas habilidades blandas, especialmente en comunicación y presentación, competencias que ha venido fortaleciendo y desarrollando a lo largo de su formación académica. Además, posee bases en el desarrollo de páginas web y un gran entusiasmo por continuar aprendiendo, asumir nuevos retos y fortalecer sus conocimientos en el área del desarrollo de software.
-
-### Diego Alejandro Negro
-
-**Foto:**  
-[Insertar foto de Diego Alejandro Negro]
-
-**Mini biografía:**  
-[Escribir aquí una breve descripción de Diego Alejandro Negro, su formación, intereses y participación dentro del proyecto.]
+- Centralizar la consulta de actividades, establecimientos, precios, ubicación y disponibilidad.
+- Permitir reservar espacios completos o cupos en clases, evitando cruces de horarios y respetando la capacidad disponible.
+- Gestionar solicitudes con confirmación del establecimiento y pago posterior simulado.
+- Facilitar cancelaciones, transferencias y reembolsos según condiciones visibles antes de reservar.
+- Ofrecer chat entre deportistas, comunidades privadas y un canal de ayuda con establecimientos.
+- Incorporar mapas, ubicación y funciones del teléfono, gestionando los permisos correspondientes.
+- Proporcionar herramientas diferenciadas para deportistas, establecimientos y administradores.
 
 ## Propuesta de valor
 
-SportHub busca reunir en una sola aplicación la oferta deportiva y de bienestar de una ciudad, facilitando la búsqueda y reserva de actividades, la consulta de disponibilidad, las calificaciones, el historial de reservas y las notificaciones.
+**Encontrar una actividad, coordinar con otras personas y gestionar su reserva desde una sola aplicación.**
 
-Además, el proyecto busca acompañar al usuario durante toda la experiencia deportiva mediante funcionalidades como el marcador en vivo, torneos, check-in mediante geolocalización y otras herramientas de interacción.
-
-## Tecnologías
-
-- **Aplicación móvil:** Kotlin + Android nativo
-- **Arquitectura:** MVVM
-- **Backend:** Spring Boot con Kotlin
-- **Base de datos:** PostgreSQL / Supabase
-- **Autenticación:** Supabase Auth
-- **Almacenamiento:** Supabase Storage o Cloudflare
-
-## Roles principales
-
-| Rol | Funciones |
+| Pilar | Valor para el usuario |
 |---|---|
-| Usuario deportivo | Buscar actividades, reservar, calificar, consultar historial y utilizar el marcador en vivo |
-| Establecimiento | Registrar el negocio, administrar horarios y disponibilidad, publicar fotografías y responder reseñas |
-| Administrador | Validar establecimientos, moderar contenido y supervisar reportes |
+| Descubrimiento | Consultar actividades deportivas y de bienestar con sus condiciones y disponibilidad |
+| Reservas | Solicitar, pagar de forma simulada y consultar reservas en un mismo flujo |
+| Comunidad | Conversar y organizarse en grupos privados administrados por sus creadores |
+| Transferencias | Publicar una reserva para que otra persona la tome con aprobación del establecimiento |
 
-## Diferenciador del proyecto
+La combinación de estas funciones es el diferenciador propuesto. No se afirma exclusividad frente a otras plataformas sin una comparación verificada.
 
-El principal diferenciador de SportHub es la integración de **deporte, bienestar, comunidad y marcador en vivo** dentro de una misma aplicación, permitiendo cubrir el ciclo completo de la experiencia deportiva.
+## Público y oferta
 
----
+**Demanda:** adultos de 18 años en adelante interesados en practicar deporte o actividades de bienestar, de forma individual o en grupo.
+
+**Oferta:** establecimientos que administran espacios deportivos o actividades con cupos. El administrador de SportHub es un rol operativo de la plataforma.
+
+| Deportes | Bienestar |
+|---|---|
+| Fútbol | Gimnasios |
+| Pádel | CrossFit |
+| Tenis | Yoga |
+| Baloncesto | Pilates |
+| Natación | Boxeo |
+| Squash | Entrenamiento funcional |
+
+Se mantienen las doce categorías. Los servicios concretos determinarán si se reserva el espacio completo o un cupo.
+
+## Roles
+
+| Rol | Responsabilidad |
+|---|---|
+| Deportista | Descubrir, reservar, conversar, crear comunidades, transferir y calificar |
+| Establecimiento | Gestionar oferta, condiciones, disponibilidad, solicitudes y atención al usuario |
+| Administrador | Validar establecimientos y atender moderación y reportes |
+
+Cada cuenta tiene un único rol y una interfaz correspondiente. Un deportista necesita una cuenta independiente de establecimiento para gestionar un negocio. El rol administrador no se ofrece como registro público.
+
+## Equipo Sportec
+
+| Integrante | Participación |
+|---|---|
+| Diego Fernando Zabala | Desarrollador |
+| Juan Carlos Santamaria | Desarrollador |
+| Diego Alejandro Negro | Desarrollador |
+
+Los tres integrantes participan como desarrolladores. La distribución de tareas se documentará conforme avance el proyecto.
+
+## Enfoque de desarrollo
+
+La base propuesta es **Kotlin con XML Views en Android**, con separación entre interfaz, lógica y datos. Para la entrega de diseño se utilizarán datos de demostración y mocks de autenticación y backend.
+
+Spring Boot, Supabase y otros servicios mencionados en los documentos iniciales son propuestas técnicas para revisar en etapas posteriores, no integraciones ya disponibles.
+
+El marcador deportivo y los torneos quedan como ampliaciones futuras. Se procurará separar las responsabilidades de cuentas, actividades y reservas para facilitar su incorporación, sin incluir sus pantallas en el alcance actual.
+
+**Continúa en:** [Alcance y reglas](Alcance-y-reglas) · [Lean Canvas](Lean-Canvas) · [Entrega 1](Entregables)
