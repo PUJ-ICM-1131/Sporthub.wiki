@@ -14,9 +14,8 @@ La revisión traza las **57 historias** a clases o servicios. No se agrega marca
 
 ## 2. Diagrama de clases completo
 
-![Diagrama de clases de SportHub](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Clases.svg)
 
-[Abrir imagen ampliable](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Clases.svg) · [Consultar fuente PlantUML](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Clases.puml)
+(AQUI VA EL DIAGRAMA DE CLASES)
 
 La imagen y el archivo PlantUML representan el mismo diagrama. La fuente es autónoma y permite editarlo; no es un segundo diagrama. Las enumeraciones se mantienen en la fuente y se documentan más adelante.
 
