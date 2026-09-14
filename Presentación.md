@@ -84,7 +84,7 @@ Los tres integrantes participan como desarrolladores. La distribución de tareas
 
 La base propuesta es **Kotlin con XML Views en Android**, con separación entre interfaz, lógica y datos. Para la entrega de diseño se utilizarán datos de demostración y mocks de autenticación y backend.
 
-Spring Boot, Supabase y otros servicios mencionados en los documentos iniciales son propuestas técnicas para revisar en etapas posteriores, no integraciones ya disponibles.
+Las integraciones de servidor se definirán en una etapa posterior. La entrega de diseño presenta interfaces y flujos con datos simulados.
 
 El marcador deportivo y los torneos quedan como ampliaciones futuras. Se procurará separar las responsabilidades de cuentas, actividades y reservas para facilitar su incorporación, sin incluir sus pantallas en el alcance actual.
 

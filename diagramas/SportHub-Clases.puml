@@ -1,0 +1,643 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #526277
+skinparam classBorderColor #334E68
+skinparam classBackgroundColor #F3F8FC
+skinparam classFontColor #17324D
+skinparam packageBorderColor #9CAFC0
+skinparam packageBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFF8E6
+skinparam noteBorderColor #D3AD56
+hide empty members
+
+title SportHub | Diagrama de clases completo
+
+package "Identidad" {
+abstract class Usuario {
+  - id: UUID
+  - nombre: String
+  - email: String
+  - telefono: String [0..1]
+  - fotoPerfil: URI [0..1]
+  - estado: EstadoCuenta
+  - registradoEn: Instant
+  + editarPerfil(nombre: String, telefono: String [0..1], fotoPerfil: URI [0..1]): void
+  + desactivar(): void
+}
+class Deportista {
+  - fechaNacimiento: LocalDate
+  + esMayorDeEdad(fecha: LocalDate): Boolean
+}
+class CuentaEstablecimiento {
+}
+class Administrador {
+}
+class RecuperacionAcceso {
+  - id: UUID
+  - tokenHash: String
+  - venceEn: Instant
+  - usadaEn: Instant [0..1]
+  + estaVigente(ahora: Instant): Boolean
+  + marcarUtilizada(ahora: Instant): void
+}
+}
+package "Catalogo" {
+class FiltroBusqueda <<valor>> {
+  - texto: String [0..1]
+  - ciudad: String [0..1]
+  - categoria: Categoria [0..1]
+  - centro: Ubicacion [0..1]
+  - radioKm: Decimal [0..1]
+  - fecha: LocalDate [0..1]
+  - horaInicio: LocalTime [0..1]
+  - precioMaximo: Dinero [0..1]
+  - calificacionMinima: Integer [0..1]
+}
+
+class Establecimiento {
+  - id: UUID
+  - nit: String
+  - nombre: String
+  - descripcion: String
+  - direccion: String
+  - contacto: String
+  - fotos: URI [0..*]
+  - estado: EstadoEstablecimiento
+  - estadoContenido: EstadoContenido
+  + puedePublicar(): Boolean
+  + actualizarFicha(nombre: String, descripcion: String, direccion: String, contacto: String): void
+}
+class ValidacionEstablecimiento {
+  - id: UUID
+  - via: ViaValidacion
+  - solicitadaEn: Instant
+  - datosEvaluados: String
+  - resultado: ResultadoValidacion
+  - motivo: String [0..1]
+  - resueltaEn: Instant [0..1]
+  + resolver(resultado: ResultadoValidacion, motivo: String, ahora: Instant): void
+}
+abstract class ActividadReservable {
+  - id: UUID
+  - nombre: String
+  - descripcion: String
+  - precio: Dinero
+  - duracionMinutos: Integer
+  - estado: EstadoPublicacion
+  + publicar(): void
+  + retirarSiNoComprometida(): void
+}
+class EspacioDeportivo {
+  - superficie: String [0..1]
+  - techado: Boolean
+  - iluminacion: Boolean
+}
+class ClaseGrupal {
+  - instructor: String
+  - nivel: String
+  - modalidad: String
+}
+class Categoria {
+  - id: UUID
+  - nombre: String
+  - segmento: SegmentoActividad
+}
+class HorarioReservable {
+  - id: UUID
+  - inicio: Instant
+  - fin: Instant
+  - capacidad: Integer
+  - habilitado: Boolean
+  + haIniciado(ahora: Instant): Boolean
+  + seCruzaCon(otro: HorarioReservable): Boolean
+}
+class CondicionesReserva {
+  - id: UUID
+  - version: Integer
+  - vigenteDesde: Instant
+  - plazoPago: Duration
+  - anticipacionCancelacion: Duration
+  - porcentajeDevolucion: Decimal
+  - plazoDevolucion: Duration
+  - permiteTransferencia: Boolean
+  - textoAdicional: String
+  + calcularLimitePago(aceptacion: Instant, inicio: Instant): Instant
+  + calcularDevolucion(importe: Dinero): Dinero
+}
+}
+package "Valores" {
+class Ubicacion <<valor>> {
+  - latitud: Decimal
+  - longitud: Decimal
+  + esValida(): Boolean
+}
+class ConfiguracionCheckIn <<valor>> {
+  - radioMetros: Decimal
+  - minutosAntesInicio: Integer
+  - minutosDespuesInicio: Integer
+  + permite(inicioActividad: Instant, instante: Instant, distanciaMetros: Decimal): Boolean
+}
+class Dinero <<valor>> {
+  - importe: Decimal
+  - moneda: String
+  + mismaMoneda(otro: Dinero): Boolean
+}
+class ReferenciaEntidad <<valor>> {
+  - tipo: TipoEntidad
+  - idEntidad: UUID
+}
+}
+package "Reservas" {
+class SolicitudReserva {
+  - id: UUID
+  - creadaEn: Instant
+  - ordenLlegada: Long
+  - estado: EstadoSolicitud
+  - aceptadaEn: Instant [0..1]
+  - venceEn: Instant [0..1]
+  - motivo: String [0..1]
+  - precioCotizado: Dinero
+  + aceptar(ahora: Instant, limite: Instant): void
+  + retirar(): void
+  + rechazar(motivo: String): void
+  + vencer(ahora: Instant): void
+}
+class Reserva {
+  - id: UUID
+  - codigo: String
+  - confirmadaEn: Instant
+  - estado: EstadoReserva
+  - cerradaEn: Instant [0..1]
+  + horarioFinalizado(ahora: Instant): Boolean
+  + cancelar(): void
+  + cerrar(ahora: Instant): void
+  + cambiarTitular(nuevo: Deportista, pago: IntentoPago): void
+}
+class CancelacionReserva {
+  - id: UUID
+  - solicitadaEn: Instant
+  - motivo: String [0..1]
+  - importeDevolucion: Dinero
+  + registrar(): void
+}
+class CheckIn {
+  - id: UUID
+  - registradoEn: Instant
+  - distanciaMetros: Decimal
+  - foto: URI [0..1]
+  + adjuntarFoto(uri: URI): void
+}
+}
+package "Pagos" {
+class OrdenPago {
+  - id: UUID
+  - creadaEn: Instant
+  - importe: Dinero
+  - estado: EstadoOrdenPago
+  - claveOperacion: String
+  + registrarResultado(intento: IntentoPago): void
+  + estaPagada(): Boolean
+}
+class IntentoPago {
+  - id: UUID
+  - creadoEn: Instant
+  - resueltoEn: Instant [0..1]
+  - estado: EstadoIntentoPago
+  - medio: MedioPago
+  - origenEnmascarado: String
+  - referenciaSimulada: String [0..1]
+  + confirmar(ahora: Instant): void
+  + fallar(motivo: String): void
+}
+class Reembolso {
+  - id: UUID
+  - creadoEn: Instant
+  - limiteDevolucion: Instant
+  - importe: Dinero
+  - estado: EstadoReembolso
+  - realizadoEn: Instant [0..1]
+  - claveOperacion: String
+  - referenciaSimulada: String [0..1]
+  + registrarExito(ahora: Instant): void
+  + registrarFallo(motivo: String): void
+}
+}
+package "Transferencias" {
+class PublicacionTransferencia {
+  - id: UUID
+  - publicadaEn: Instant
+  - estado: EstadoPublicacionTransferencia
+  - importeOferta: Dinero
+  - completadaEn: Instant [0..1]
+  + publicar(): void
+  + retirarSiSinTurno(): void
+  + completar(): void
+}
+class SolicitudTransferencia {
+  - id: UUID
+  - aceptadaPorInteresadoEn: Instant
+  - ordenLlegada: Long
+  - estado: EstadoSolicitud
+  - aprobadaEn: Instant [0..1]
+  - venceEn: Instant [0..1]
+  - motivo: String [0..1]
+  + aprobar(ahora: Instant, limite: Instant): void
+  + rechazar(motivo: String): void
+  + vencer(ahora: Instant): void
+}
+}
+package "Comunidad" {
+abstract class Conversacion {
+  - id: UUID
+  - creadaEn: Instant
+  + puedeLeer(usuario: Usuario): Boolean
+  + puedeEscribir(usuario: Usuario): Boolean
+}
+class ChatDirecto {
+  - tipo: TipoChatDirecto
+}
+class ChatComunidad {
+}
+class Mensaje {
+  - id: UUID
+  - contenido: String
+  - creadoEn: Instant
+  - estadoEnvio: EstadoEnvio
+  - estadoContenido: EstadoContenido
+  + marcarEnviado(): void
+  + retirarContenido(): void
+}
+class ComunidadPrivada {
+  - id: UUID
+  - nombre: String
+  - descripcion: String
+  - creadaEn: Instant
+  + editarDatos(nombre: String, descripcion: String): void
+  + puedeAdministrar(usuario: Deportista): Boolean
+}
+class Membresia {
+  - id: UUID
+  - ingresoEn: Instant
+  - salidaEn: Instant [0..1]
+  + estaActiva(): Boolean
+  + salir(ahora: Instant): void
+}
+class InvitacionComunidad {
+  - id: UUID
+  - enviadaEn: Instant
+  - estado: EstadoRespuesta
+  - respondidaEn: Instant [0..1]
+  + aceptar(ahora: Instant): void
+  + rechazar(ahora: Instant): void
+}
+class SucesionComunidad {
+  - id: UUID
+  - propuestaEn: Instant
+  - estado: EstadoRespuesta
+  - respondidaEn: Instant [0..1]
+  + aceptar(ahora: Instant): void
+  + rechazar(ahora: Instant): void
+}
+}
+package "Interaccion" {
+class Resena {
+  - id: UUID
+  - puntaje: Integer
+  - comentario: String
+  - creadaEn: Instant
+  - estadoContenido: EstadoContenido
+  + retirarContenido(): void
+}
+class RespuestaResena {
+  - texto: String
+  - respondidaEn: Instant
+}
+class Notificacion {
+  - id: UUID
+  - claveEvento: String
+  - tipo: TipoNotificacion
+  - titulo: String
+  - mensaje: String
+  - creadaEn: Instant
+  - leidaEn: Instant [0..1]
+  + marcarLeida(ahora: Instant): void
+}
+class Reporte {
+  - id: UUID
+  - motivo: MotivoReporte
+  - descripcion: String
+  - contextoConservado: String
+  - creadoEn: Instant
+  - estado: EstadoReporte
+  - accion: AccionModeracion [0..1]
+  - justificacion: String [0..1]
+  - resueltoEn: Instant [0..1]
+  + resolver(accion: AccionModeracion, motivo: String, ahora: Instant): void
+}
+}
+Usuario <|-- Deportista
+Usuario <|-- CuentaEstablecimiento
+Usuario <|-- Administrador
+Usuario "1" -- "0..*" RecuperacionAcceso : solicita
+CuentaEstablecimiento "1" -- "1" Establecimiento : administra
+Establecimiento "1" -- "0..*" ValidacionEstablecimiento : historial de validacion
+Administrador "0..1" -- "0..*" ValidacionEstablecimiento : resuelve / manual obligatorio
+Establecimiento "1" -- "0..*" ActividadReservable : ofrece
+Establecimiento "0..1" *-- "1" Ubicacion : ubicacion
+Establecimiento "1" *-- "1" ConfiguracionCheckIn : reglas de llegada
+ActividadReservable <|-- EspacioDeportivo
+ActividadReservable <|-- ClaseGrupal
+Categoria "1" -- "0..*" ActividadReservable : clasifica
+ActividadReservable "1" -- "0..*" HorarioReservable : oferta
+ActividadReservable "1" -- "1..*" CondicionesReserva : versiones inmutables
+Deportista "1" -- "0..*" SolicitudReserva : solicitante
+HorarioReservable "1" -- "0..*" SolicitudReserva : fila ordenada / derivada
+CondicionesReserva "1" -- "0..*" SolicitudReserva : condiciones al solicitar
+CuentaEstablecimiento "0..1" -- "0..*" SolicitudReserva : acepto / mismo negocio
+SolicitudReserva "1" -- "0..1" Reserva : origina tras pago
+HorarioReservable "1" -- "0..*" Reserva : reservas historicas
+CondicionesReserva "1" -- "0..*" Reserva : version conservada
+Deportista "1" -- "0..*" Reserva : titular actual
+CuentaEstablecimiento "0..1" -- "0..*" Reserva : cerro / mismo negocio
+Reserva "1" -- "0..1" CancelacionReserva : cancelacion
+Deportista "1" -- "0..*" CancelacionReserva : solicita como titular
+Reserva "1" *-- "0..1" CheckIn : llegada
+Deportista "1" -- "0..*" CheckIn : registro llegada
+CheckIn "0..1" *-- "1" Ubicacion : posicion registrada
+Deportista "1" -- "0..*" OrdenPago : pagador
+SolicitudReserva "0..1" -- "0..1" OrdenPago : origen A / XOR
+OrdenPago "1" *-- "0..*" IntentoPago : intentos
+IntentoPago "1" -- "0..1" Reserva : adquisicion vigente
+IntentoPago "1" -- "0..1" Reembolso : pago de origen / exitoso
+CancelacionReserva "0..1" -- "0..1" Reembolso : causa A / XOR
+CuentaEstablecimiento "0..1" -- "0..*" Reembolso : realizo / mismo negocio
+Reserva "1" -- "0..*" PublicacionTransferencia : historial de publicaciones
+Deportista "1" -- "0..*" PublicacionTransferencia : propietario al publicar
+IntentoPago "1" -- "0..*" PublicacionTransferencia : pago del propietario al publicar
+PublicacionTransferencia "1" *-- "0..*" SolicitudTransferencia : interesados ordenados
+Deportista "1" -- "0..*" SolicitudTransferencia : destinatario
+CuentaEstablecimiento "0..1" -- "0..*" SolicitudTransferencia : aprobo / mismo negocio
+SolicitudTransferencia "0..1" -- "0..1" OrdenPago : origen B / XOR
+PublicacionTransferencia "0..1" -- "0..1" Reembolso : causa B / XOR
+Conversacion <|-- ChatDirecto
+Conversacion <|-- ChatComunidad
+ChatDirecto "0..*" -- "2" Usuario : participantes
+Conversacion "1" *-- "0..*" Mensaje : historial
+Usuario "1" -- "0..*" Mensaje : autor
+ComunidadPrivada "1" *-- "1" ChatComunidad : canal
+Deportista "1" -- "0..*" ComunidadPrivada : creador historico
+Deportista "1" -- "0..*" ComunidadPrivada : administrador vigente
+ComunidadPrivada "1" *-- "1..*" Membresia : membresias historicas
+Deportista "1" -- "0..*" Membresia : integrante
+ComunidadPrivada "1" *-- "0..*" InvitacionComunidad : invitaciones
+Deportista "1" -- "0..*" InvitacionComunidad : invitado
+Deportista "1" -- "0..*" InvitacionComunidad : invito / admin al enviar
+ComunidadPrivada "1" *-- "0..*" SucesionComunidad : sucesiones
+Deportista "1" -- "0..*" SucesionComunidad : proponente
+Deportista "1" -- "0..*" SucesionComunidad : sucesor propuesto
+Reserva "1" -- "0..1" Resena : opinion
+Deportista "1" -- "0..*" Resena : autor / titular elegible
+Resena "1" *-- "0..1" RespuestaResena : respuesta
+CuentaEstablecimiento "1" -- "0..*" RespuestaResena : autor / mismo negocio
+Usuario "1" -- "0..*" Notificacion : destinatario
+Notificacion "0..1" *-- "1" ReferenciaEntidad : contexto
+Usuario "1" -- "0..*" Reporte : reportante
+Administrador "0..1" -- "0..*" Reporte : resolvio
+Reporte "0..1" *-- "1" ReferenciaEntidad : objeto reportado
+note right of ConfiguracionCheckIn
+Ventana relativa al inicio de la actividad.
+Distancia no negativa y dentro del radio configurado.
+Llegada y fotografia recomendadas, no obligatorias.
+end note
+note right of Usuario
+Especializacion {complete, disjoint}:
+exactamente uno de los tres subtipos.
+No se cambia de rol ni se guarda password aqui.
+end note
+note right of HorarioReservable
+capacidad = 1 para EspacioDeportivo.
+ClaseGrupal: un cupo por deportista.
+Disponibilidad es derivada, no otro estado almacenado.
+end note
+note right of CondicionesReserva
+Version inmutable. Una unica vigente por actividad.
+La solicitud conserva su version y precio cotizado.
+No se modifican condiciones de reservas existentes.
+end note
+note right of SolicitudReserva
+Fila por ordenLlegada, sin clase Cola redundante.
+Aceptacion: apartado + plazo del establecimiento.
+limite = min(aceptadaEn + plazoPago, inicio).
+Al vencer se propone siguiente; debe aprobarse otra vez.
+end note
+note right of Reserva
+Existe solamente tras pago exitoso.
+Un titular vigente; conservar origen e historial.
+Fin de horario se calcula; cierre lo registra el negocio.
+Check-in y foto no son requisitos de resena.
+end note
+note right of OrdenPago
+{xor}: origen en SolicitudReserva O
+SolicitudTransferencia, exactamente uno.
+0..* intentos; como maximo uno EXITOSO.
+end note
+note right of Reembolso
+Solo sobre IntentoPago EXITOSO.
+{xor}: causado por CancelacionReserva O
+PublicacionTransferencia COMPLETADA.
+Al medio de origen, con condiciones conservadas.
+end note
+note right of PublicacionTransferencia
+Una publicacion activa por reserva.
+Un turno de pago activo por publicacion.
+No descuenta otro cupo del recurso.
+Pago exitoso cambia titular y adquisicion atomicos.
+end note
+note right of ComunidadPrivada
+creador historico != necesariamente administrador vigente.
+Administrador siempre tiene membresia activa.
+Sucesor debe aceptar antes de salida del anterior.
+end note
+note right of ChatComunidad
+Participantes derivados de Membresia activa.
+No se mantienen dos listas distintas de integrantes.
+end note
+note right of ReferenciaEntidad
+Valor tipado, no una FK SQL generica.
+Resolver exige existencia, tipo y autorizacion.
+En base de datos: decidir FK explicitas o resolver tipado.
+end note
+note right of FiltroBusqueda
+radioKm ausente = sin limite de distancia.
+Radio positivo requiere centro valido.
+Filtros combinados; buscar no aparta cupos.
+end note
+legend bottom
+SportHub | Modelo de dominio propuesto, basado en 57 HU
+- atributo privado | + operacion | [0..1] opcional | 0..* historial
+Las multiplicidades se complementan con invariantes del analisis.
+Las enumeraciones estan declaradas al final de este archivo (ocultas).
+endlegend
+enum EstadoCuenta {
+  ACTIVA
+  INACTIVA
+}
+remove EstadoCuenta
+enum EstadoEstablecimiento {
+  PENDIENTE
+  VALIDADO
+  RECHAZADO
+}
+remove EstadoEstablecimiento
+enum ViaValidacion {
+  ADMINISTRADOR
+  CONSULTA_SIMULADA
+}
+remove ViaValidacion
+enum ResultadoValidacion {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+  INCONCLUSO
+}
+remove ResultadoValidacion
+enum EstadoPublicacion {
+  BORRADOR
+  PUBLICADO
+  RETIRADO
+}
+remove EstadoPublicacion
+enum SegmentoActividad {
+  DEPORTE
+  BIENESTAR
+}
+remove SegmentoActividad
+enum EstadoSolicitud {
+  EN_FILA
+  PENDIENTE_APROBACION
+  PENDIENTE_PAGO
+  ATENDIDA
+  RECHAZADA
+  RETIRADA
+  INCOMPATIBLE
+  VENCIDA
+}
+remove EstadoSolicitud
+enum EstadoReserva {
+  CONFIRMADA
+  CANCELADA
+}
+remove EstadoReserva
+enum EstadoOrdenPago {
+  ABIERTA
+  PAGADA
+  VENCIDA
+  ANULADA
+}
+remove EstadoOrdenPago
+enum EstadoIntentoPago {
+  PENDIENTE
+  EXITOSO
+  FALLIDO
+}
+remove EstadoIntentoPago
+enum MedioPago {
+  TARJETA_SIMULADA
+  TRANSFERENCIA_SIMULADA
+  BILLETERA_SIMULADA
+}
+remove MedioPago
+enum EstadoReembolso {
+  PENDIENTE
+  FALLIDO
+  REALIZADO
+}
+remove EstadoReembolso
+enum EstadoPublicacionTransferencia {
+  PUBLICADA
+  EN_TRAMITE
+  COMPLETADA
+  RETIRADA
+  VENCIDA
+}
+remove EstadoPublicacionTransferencia
+enum TipoChatDirecto {
+  ENTRE_DEPORTISTAS
+  ATENCION_NEGOCIO
+}
+remove TipoChatDirecto
+enum EstadoEnvio {
+  PENDIENTE
+  ENVIADO
+  FALLIDO
+}
+remove EstadoEnvio
+enum EstadoContenido {
+  VISIBLE
+  RETIRADO
+}
+remove EstadoContenido
+enum EstadoRespuesta {
+  PENDIENTE
+  ACEPTADA
+  RECHAZADA
+}
+remove EstadoRespuesta
+enum TipoNotificacion {
+  SOLICITUD
+  ACEPTACION
+  RECHAZO
+  PAGO
+  VENCIMIENTO
+  AVANCE_FILA
+  CANCELACION
+  REEMBOLSO
+  TRANSFERENCIA
+  INVITACION
+  SUCESION
+  VALIDACION
+  FIN_HORARIO
+  CIERRE
+  MODERACION
+}
+remove TipoNotificacion
+enum EstadoReporte {
+  PENDIENTE
+  RESUELTO
+}
+remove EstadoReporte
+enum MotivoReporte {
+  INFORMACION_INCORRECTA
+  CONTENIDO_INAPROPIADO
+  PROBLEMA_INTERACCION
+}
+remove MotivoReporte
+enum AccionModeracion {
+  DESCARTAR
+  RETIRAR_CONTENIDO
+}
+remove AccionModeracion
+enum TipoEntidad {
+  SOLICITUD_RESERVA
+  RESERVA
+  PUBLICACION_TRANSFERENCIA
+  SOLICITUD_TRANSFERENCIA
+  REEMBOLSO
+  ESTABLECIMIENTO
+  INVITACION
+  SUCESION
+  COMUNIDAD
+  MENSAJE
+  RESENA
+  CONVERSACION
+  REPORTE
+}
+remove TipoEntidad
+@enduml

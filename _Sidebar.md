@@ -1,11 +1,14 @@
-## SportHub
+# SportHub
 
-- [Inicio](Home)
+- [Home](Home)
 - [Presentación](Presentación)
 - [Alcance y reglas](Alcance-y-reglas)
 - [Lean Canvas](Lean-Canvas)
-- [Entrega 1: Diseño](Entregables)
-- [Antecedentes](Antecedentes)
+- [PRD](PRD)
+- [Historias de usuario](Historias-de-usuario)
+- [Arquitectura](Arquitectura)
+- [Modelo de datos](Modelo-de-datos)
+- [Diagrama de clases](Diagrama-de-clases)
+- [Entregables](Entregables)
 
-**Sportec**
-Descubre, reserva y conecta
+[Seguimiento en issues](https://github.com/PUJ-ICM-1131/Sporthub/issues)
