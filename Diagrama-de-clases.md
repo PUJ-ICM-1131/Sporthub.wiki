@@ -16,7 +16,8 @@ La revisión traza las **57 historias** a clases o servicios. No se agrega marca
 
 
 (AQUI VA EL DIAGRAMA DE CLASES)
-<img width="5284" height="4217" alt="SportHub-Diagrama-Clases-Completo" src="https://github.com/user-attachments/assets/7fd92d97-d6ad-4385-8910-153937762d2b" />
+<img width="4844" height="4463" alt="SportHubDiagramadeClases" src="https://github.com/user-attachments/assets/fc285123-b065-42ef-b355-ea40d662fb54" />
+
 
 
 La imagen y el archivo PlantUML representan el mismo diagrama. La fuente es autónoma y permite editarlo; no es un segundo diagrama. Las enumeraciones se mantienen en la fuente y se documentan más adelante.
