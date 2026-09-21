@@ -15,7 +15,6 @@ La revisión traza las **57 historias** a clases o servicios. No se agrega marca
 ## 2. Diagrama de clases completo
 
 
-(AQUI VA EL DIAGRAMA DE CLASES)
 <img width="4844" height="4463" alt="SportHubDiagramadeClases" src="https://github.com/user-attachments/assets/fc285123-b065-42ef-b355-ea40d662fb54" />
 
 
