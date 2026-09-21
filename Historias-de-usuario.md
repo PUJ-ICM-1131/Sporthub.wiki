@@ -3848,15 +3848,6 @@ Para esta versión: descartar con motivo o retirar el contenido reportado. No se
 | Alcance | Autenticación y backend con mocks; pagos y devoluciones ficticios; marcador y torneos excluidos |
 | Implementación | No evaluada por este documento; pantallas y pruebas de recorridos aún deben realizarse |
 
-### Cómo exponer las historias
-
-No es necesario leer las 57 historias en los diez minutos de la sustentación completa. La wiki permite consultar el inventario; la exposición puede ilustrar el formato y la trazabilidad con tres recorridos:
-
-1. **Reserva:** HU-D06 o HU-D07 → HU-E06 → HU-D09. Alternativa de vencimiento: HU-E13 y HU-D32.
-2. **Transferencia:** HU-D13 → HU-D15 → HU-E10 → HU-D16 → HU-E09. Mostrar aceptación, pago y devolución como hechos distintos.
-3. **Comunidad:** HU-D20 → HU-D21 → HU-D22 → HU-D23. Explicar sucesión y salida con HU-D24 y HU-D25.
-
-El cierre por horario y confirmación del negocio se consulta en HU-E07. Para explicar un criterio basta tomar un escenario Dado / Cuando / Entonces y señalar qué resultado se comprobará en las pantallas.
 
 ### Límite del cierre
 
