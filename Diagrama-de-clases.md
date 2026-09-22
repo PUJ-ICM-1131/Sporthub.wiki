@@ -6,7 +6,7 @@
 
 ## 1. Resultado del análisis
 
-El diagrama inicial identifica usuarios, actividades, reservas, horarios y comunicación, pero representa una versión anterior del producto. No basta con agregar atributos: hacen falta distinciones que permitan explicar la fila, los plazos, los reintentos de pago, las transferencias y las comunidades privadas.
+El modelo representa usuarios, actividades, solicitudes, reservas, horarios y comunicación. Distingue la fila de solicitudes, los plazos de pago, los reintentos, las transferencias y las comunidades privadas.
 
 La propuesta contiene **39 clases de dominio y objetos de valor**, más una vista separada con **7 servicios de aplicación y 3 interfaces externas**. Estas clases no equivalen a pantallas ni a tablas obligatorias. Se publica únicamente el diagrama de clases completo del dominio. Los servicios de aplicación se explican en el texto, sin publicar diagramas adicionales.
 
@@ -19,26 +19,24 @@ La revisión traza las **57 historias** a clases o servicios. No se agrega marca
 
 
 
-La imagen y el archivo PlantUML representan el mismo diagrama. La fuente es autónoma y permite editarlo; no es un segundo diagrama. Las enumeraciones se mantienen en la fuente y se documentan más adelante.
+La imagen presenta el diagrama de clases del proyecto. Las secciones siguientes describen las entidades, relaciones, estados y responsabilidades del modelo.
 
-## 3. Qué cambia respecto al ejemplo inicial
+## 3. Decisiones de modelado
 
-| Elemento inicial | Problema frente al alcance actual | Ajuste propuesto |
-|---|---|---|
-| Usuario como interfaz con datos | Mezcla contrato con estado común y no expresa el rol único | Usuario abstracto y tres especializaciones excluyentes |
-| UsuarioEstablecimiento y Sede | Mezcla la cuenta que actúa con el negocio y su localización | CuentaEstablecimiento administra un Establecimiento; no se gestionan varias sedes en esta versión |
-| ActividadReservable como interfaz | Tiene atributos comunes persistentes | Clase abstracta con EspacioDeportivo y ClaseGrupal |
-| ClaseBienestar | Una clase también puede ser deportiva | ClaseGrupal distingue cupos; Categoria distingue deporte/bienestar |
-| Reserva como único concepto | No explica espera, rechazo ni apartados antes de pago | SolicitudReserva separada de Reserva confirmada |
-| HorarioDisponible con estado simple | Disponible/reservado no basta para clases ni apartados | HorarioReservable con capacidad y disponibilidad calculada |
-| Pago 1 a 1 con Reserva | No representa reintentos ni adquisición tras transferencia | OrdenPago, IntentoPago y adquisición vigente de Reserva |
-| TransferenciaReserva con booleano | No distingue publicación, interesados, aprobación y vencimiento | PublicacionTransferencia y SolicitudTransferencia con estados |
-| Sin condiciones versionadas | Cambiar reglas podría alterar una reserva anterior | CondicionesReserva inmutable conservada desde la solicitud |
-| Sin reembolso | Cancelar o transferir no significa devolver dinero | Reembolso con estado, pago de origen, causa, importe y plazo |
-| Conversacion y Mensaje | No cubren invitaciones, membresías y sucesión | Tipos de chat, ComunidadPrivada, Membresia, InvitacionComunidad y SucesionComunidad |
-| Calificacion | Falta ligarla a experiencia cerrada y respuesta del negocio | Resena por Reserva cerrada y RespuestaResena opcional |
-| Reporte booleano | No explica quién resolvió ni qué acción tomó | Estado, acción, justificación, administrador y fecha |
-| Marcador y torneos en el documento de datos | Ya no pertenecen al alcance actual | Se excluyen; futura ampliación desde Reserva |
+- Usuario abstracto y tres especializaciones excluyentes.
+- CuentaEstablecimiento administra un Establecimiento; no se gestionan varias sedes en esta versión.
+- Clase abstracta con EspacioDeportivo y ClaseGrupal.
+- ClaseGrupal distingue cupos; Categoria distingue deporte/bienestar.
+- SolicitudReserva separada de Reserva confirmada.
+- HorarioReservable con capacidad y disponibilidad calculada.
+- OrdenPago, IntentoPago y adquisición vigente de Reserva.
+- PublicacionTransferencia y SolicitudTransferencia con estados.
+- CondicionesReserva inmutable conservada desde la solicitud.
+- Reembolso con estado, pago de origen, causa, importe y plazo.
+- Tipos de chat, ComunidadPrivada, Membresia, InvitacionComunidad y SucesionComunidad.
+- Resena por Reserva cerrada y RespuestaResena opcional.
+- Estado, acción, justificación, administrador y fecha.
+- Se excluyen; futura ampliación desde Reserva.
 
 La composición de mensajes dentro de una conversación se conserva, permitiendo **cero mensajes** al crear el canal. Las asociaciones históricas de cuentas, pagos y reservas no se dibujan como composición: eliminar una ficha no debería borrar la trazabilidad financiera.
 
@@ -198,7 +196,7 @@ Reporte conserva contexto, motivo y resolución. La referencia tipada señala me
 
 Retirar contenido no significa borrar reservas ni pagos. Mensajes y reseñas cambian su estado de contenido; una ficha pierde visibilidad por la acción permitida. Se registra actor, fecha y motivo. Una acción fallida no queda marcada como aplicada.
 
-## 9. Multiplicidades que hay que defender
+## 9. Multiplicidades y relaciones
 
 | Asociación | Lectura y restricción adicional |
 |---|---|
@@ -476,10 +474,10 @@ La publicación contiene una única vista UML: el diagrama de clases completo. L
 
 ## 17. Validación del modelo
 
-Las fuentes se verificaron con PlantUML 1.2026.8 y las ocho imágenes SVG se generaron localmente. La matriz comprueba que las 57 historias tienen representación. Es validación documental y de sintaxis, no ejecución de reglas en software.
+La sección de trazabilidad relaciona las 57 historias de usuario con las clases y servicios responsables. Las multiplicidades y los invariantes definen restricciones que deben respetar las operaciones del dominio.
 
 
-La notación se contrastó con la [documentación oficial de clases de PlantUML](https://plantuml.com/class-diagram). La generación utiliza su [interfaz de línea de comandos](https://plantuml.com/command-line). No se enviaron los diagramas a un servidor público para renderizarlos.
+La notación se contrastó con la [documentación oficial de clases de PlantUML](https://plantuml.com/class-diagram). La generación utiliza su [interfaz de línea de comandos](https://plantuml.com/command-line).
 
 ## 18. Catálogo completo de atributos y operaciones
 
@@ -1177,4 +1175,4 @@ class FiltroBusqueda <<valor>> {
 
 `ServicioCatalogo.buscar(filtros)` usa el mismo criterio para lista y mapa. `RecursosMoviles.mostrarRuta(origen, destino)` distingue ambos puntos. `abrirMarcador(telefono)` abre el número, pero no ejecuta una llamada automática. Conversar desde una publicación reutiliza `ChatDirecto` y `ServicioComunidad`; no exige otra entidad ni acepta la transferencia.
 
-La validación sintáctica, la trazabilidad de las 57 historias y las pruebas del prototipo se registran en Verificación final (documentación de trabajo local). El modelo conceptual describe las entidades y sus relaciones; la aplicación Android implementa la interfaz del producto.
+El modelo conceptual describe las entidades y sus relaciones; la aplicación Android implementa la interfaz del producto. La trazabilidad vincula cada historia con las responsabilidades del modelo.

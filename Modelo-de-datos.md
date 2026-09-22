@@ -15,4 +15,4 @@ El modelo conceptual vigente se describe en el [diagrama de clases](Diagrama-de-
 
 `FiltroBusqueda` es un valor de consulta, no una tabla obligatoria. `Ubicacion` y `Dinero` representan valores con unidades explícitas. Salir de una comunidad no elimina sus mensajes; transferir no elimina la evidencia del pago anterior. No deben persistirse datos completos de una tarjeta ni credenciales financieras reales.
 
-La conformidad del prototipo con las historias se documenta en Verificación final (documentación de trabajo local). El almacenamiento real y las transacciones concurrentes se validarán con la implementación del backend.
+La persistencia debe respetar las reglas de las historias de usuario y preservar la consistencia de cupos, reservas, pagos y transferencias ante operaciones concurrentes.

@@ -12,7 +12,7 @@ La revisión cubrió objetivos, actores, precondiciones, flujos, alternativas, r
 
 **Especificación funcional:** 57 historias y **227 criterios de aceptación**. El proyecto cuenta con un prototipo navegable y una aplicación Android desarrollada. Este documento define los comportamientos esperados y las condiciones para comprobarlos.
 
-Las decisiones ratificadas por el equipo se distinguen de los criterios de diseño adoptados para concretar la demostración en la sección 5. Estos últimos delimitan esta versión; no se presentan como requisitos originales del curso ni como validación de una plataforma productiva.
+La sección 5 documenta las decisiones de negocio y los criterios de diseño que delimitan el comportamiento de esta versión de SportHub.
 
 Cada historia puede compartir pantallas con otras. El número de historia no establece prioridad ni orden de implementación. Marcador y torneos siguen como ampliaciones futuras y no se incluyen.
 
