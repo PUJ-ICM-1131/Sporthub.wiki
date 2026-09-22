@@ -475,11 +475,9 @@ La publicación contiene una única vista UML: el diagrama de clases completo. L
 La sección de trazabilidad relaciona las 57 historias de usuario con las clases y servicios responsables. Las multiplicidades y los invariantes definen restricciones que deben respetar las operaciones del dominio.
 
 
-La notación se contrastó con la [documentación oficial de clases de PlantUML](https://plantuml.com/class-diagram). La generación utiliza su [interfaz de línea de comandos](https://plantuml.com/command-line).
-
 ## 18. Catálogo completo de atributos y operaciones
 
-Este catálogo corresponde a las fuentes PlantUML de la versión 1.1. Las asociaciones y multiplicidades se leen en el diagrama y en las tablas anteriores; no se duplican como atributos de identificadores. Las clases sin operaciones propias heredan comportamiento o contienen datos administrados por los servicios.
+Este catálogo describe los atributos y las operaciones del modelo de clases. Las asociaciones y multiplicidades se leen en el diagrama y en las tablas anteriores; no se duplican como atributos de identificadores. Las clases sin operaciones propias heredan comportamiento o contienen datos administrados por los servicios.
 
 Los resultados opcionales de RecursosMoviles representan cancelación o ausencia de un recurso utilizable. `solicitarPermiso` devuelve si se concedió; la implementación deberá distinguir denegación, indisponibilidad y cancelación para mostrar mensajes adecuados. Los contactos seleccionados son referencias textuales, no una copia completa de la agenda. La pasarela usa información ficticia introducida en su adaptador de demostración; nunca credenciales reales persistidas en entidades.
 

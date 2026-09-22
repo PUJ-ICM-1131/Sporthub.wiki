@@ -12,7 +12,7 @@ SportHub es un proyecto académico de aplicación Android del equipo **Sportec**
 | [Presentación](Presentación) | Problema, objetivos, propuesta de valor y equipo |
 | [Alcance y reglas](Alcance-y-reglas) | Funcionalidades, roles y funcionamiento acordado |
 | [Historias de usuario](Historias-de-usuario) | 57 historias con flujos, reglas y criterios de aceptación |
-| [Diagrama de clases](Diagrama-de-clases) | Análisis del modelo, multiplicidades y fuentes PlantUML |
+| [Diagrama de clases](Diagrama-de-clases) | Clases, relaciones y multiplicidades del modelo |
 | [Diseño de interfaz](Diseno-de-UI) | Vistas por rol, interacción y descarga del prototipo |
 | [Lean Canvas](Lean-Canvas) | Síntesis de la propuesta de producto |
 | [Componentes del proyecto](Entregables) | Documentación, prototipo y aplicación Android |
