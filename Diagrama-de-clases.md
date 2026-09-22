@@ -14,9 +14,7 @@ La revisión traza las **57 historias** a clases o servicios. No se agrega marca
 
 ## 2. Diagrama de clases completo
 
-
-<img width="4844" height="4463" alt="SportHubDiagramadeClases" src="https://github.com/user-attachments/assets/fc285123-b065-42ef-b355-ea40d662fb54" />
-
+<img width="4844" height="4463" alt="SportHubDiagramadeClases" src="https://github.com/user-attachments/assets/7c327f85-ae93-4e5c-87e0-1ab126d0db96" />
 
 
 La imagen presenta el diagrama de clases del proyecto. Las secciones siguientes describen las entidades, relaciones, estados y responsabilidades del modelo.
