@@ -2,7 +2,7 @@
 
 **Versión:** 1.2 · Modelo propuesto a partir de la wiki y las 57 historias revisadas.
 
-**Equipo:** Sportec. **Nivel:** dominio y responsabilidades de aplicación; no esquema SQL ni código Android implementado.
+**Equipo:** Sportec. **Nivel:** dominio y responsabilidades de aplicación; modelo conceptual independiente del esquema de almacenamiento y del código de interfaz.
 
 ## 1. Resultado del análisis
 
@@ -395,7 +395,7 @@ Los nombres evitan booleanos ambiguos. El cierre se representa con fecha/actor y
 | Clase | Responsabilidad |
 |---|---|
 | `ProveedorAutenticacion` | Contrato intercambiable entre mock y futuro proveedor de autenticación. |
-| `PasarelaPago` | Contrato de procesamiento; implementación de esta entrega exclusivamente simulada. |
+| `PasarelaPago` | Contrato de procesamiento; implementación actual simulada. |
 | `RecursosMoviles` | Fachada de recursos externos para esta vista conceptual; no convierte sensores en entidades de negocio. |
 
 ## 14. Trazabilidad de las 57 historias
@@ -471,14 +471,13 @@ La publicación contiene una única vista UML: el diagrama de clases completo. L
 - **Marcador y torneos:** un futuro Partido puede asociarse a Reserva; no se agregan hoy sets ni resultados.
 - **Varias sedes:** podrá extraerse Sede de Establecimiento y asociar actividades a ella. No se anticipa una interfaz fuera de las historias.
 - **Recursos compartidos:** si un salón se ofrece mediante varias actividades, hará falta RecursoFisico para revisar conflictos entre ellas. Aquí se identifica el recurso por EspacioDeportivo, sin inventario compartido complejo.
-- **Pasarela y backend reales:** exigirán contratos, persistencia y reconciliación; esta entrega usa mocks.
+- **Pasarela y backend reales:** exigirán contratos, persistencia y reconciliación; la versión actual usa mocks.
 - **Persistencia:** tipos, herencia y referencias no fijan tablas ni claves foráneas. El antiguo Modelo-de-datos y los contratos API deben sincronizarse antes de implementar esas capas.
 
-## 17. Validación y exposición
+## 17. Validación del modelo
 
 Las fuentes se verificaron con PlantUML 1.2026.8 y las ocho imágenes SVG se generaron localmente. La matriz comprueba que las 57 historias tienen representación. Es validación documental y de sintaxis, no ejecución de reglas en software.
 
-Para exponer: Establecimiento → ActividadReservable → HorarioReservable → SolicitudReserva → Reserva; luego OrdenPago/IntentoPago y transferencia. Finalmente, explicar creador y administrador de comunidad. Las tablas permiten defender multiplicidades sin leer cada atributo.
 
 La notación se contrastó con la [documentación oficial de clases de PlantUML](https://plantuml.com/class-diagram). La generación utiliza su [interfaz de línea de comandos](https://plantuml.com/command-line). No se enviaron los diagramas a un servidor público para renderizarlos.
 
@@ -1134,7 +1133,7 @@ interface ProveedorAutenticacion
 
 #### PasarelaPago
 
-Contrato de procesamiento; implementación de esta entrega exclusivamente simulada.
+Contrato de procesamiento; implementación actual simulada.
 
 ```text
 interface PasarelaPago
@@ -1178,4 +1177,4 @@ class FiltroBusqueda <<valor>> {
 
 `ServicioCatalogo.buscar(filtros)` usa el mismo criterio para lista y mapa. `RecursosMoviles.mostrarRuta(origen, destino)` distingue ambos puntos. `abrirMarcador(telefono)` abre el número, pero no ejecuta una llamada automática. Conversar desde una publicación reutiliza `ChatDirecto` y `ServicioComunidad`; no exige otra entidad ni acepta la transferencia.
 
-La validación sintáctica, la trazabilidad de las 57 historias y las pruebas del prototipo se registran en Verificación final (documentación de trabajo local). El modelo conceptual no afirma que exista una implementación Android.
+La validación sintáctica, la trazabilidad de las 57 historias y las pruebas del prototipo se registran en Verificación final (documentación de trabajo local). El modelo conceptual describe las entidades y sus relaciones; la aplicación Android implementa la interfaz del producto.

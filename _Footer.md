@@ -1,1 +1,1 @@
-**SportHub · Equipo Sportec** | [Inicio](Home) · [Propuesta](Presentación) · [Entrega 1](Entregables)
+**SportHub · Equipo Sportec** | [Inicio](Home) · [Propuesta](Presentación) · [Componentes del proyecto](Entregables)

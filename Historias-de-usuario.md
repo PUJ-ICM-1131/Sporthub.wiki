@@ -3,7 +3,6 @@
 **Equipo:** Sportec
 **Versión:** 1.2 · Especificación de diseño revisada
 **Alcance:** aplicación Android de deporte, bienestar y comunidad
-**Entrega:** Diseño, semana 8 · 22 de septiembre de 2026
 
 ## 1. Resultado de la revisión
 
@@ -11,7 +10,7 @@ El documento contiene **57 historias de usuario**: 8 comunes, 32 de deportista, 
 
 La revisión cubrió objetivos, actores, precondiciones, flujos, alternativas, reglas y criterios de aceptación. Se verificaron cruces de horarios, capacidad, aceptación antes del pago, vencimientos, cambios de titular, devoluciones, privacidad de comunidades y cierre por el establecimiento.
 
-**Estado documental: preparado para entrega y exposición de las historias de usuario de la entrega de diseño.** Contiene **227 criterios de aceptación especificados**. La verificación del prototipo HTML mediante mocks se documenta por separado en Verificación final (documentación de trabajo local). Las pruebas de Android se realizarán sobre su implementación.
+**Especificación funcional:** 57 historias y **227 criterios de aceptación**. El proyecto cuenta con un prototipo navegable y una aplicación Android desarrollada. Este documento define los comportamientos esperados y las condiciones para comprobarlos.
 
 Las decisiones ratificadas por el equipo se distinguen de los criterios de diseño adoptados para concretar la demostración en la sección 5. Estos últimos delimitan esta versión; no se presentan como requisitos originales del curso ni como validación de una plataforma productiva.
 
@@ -31,7 +30,7 @@ Cada historia puede compartir pantallas con otras. El número de historia no est
 | Criterios de aceptación | Definir condiciones comprobables con Dado / Cuando / Entonces |
 | Resultado | Indicar el estado final observable |
 | Dependencias | Relacionar otras historias del mismo proceso; no implica orden estricto de desarrollo |
-| Entrega 1 | Identificar pantallas, navegación y mocks de demostración |
+| Interfaz y simulación | Identificar pantallas, navegación y mocks de demostración |
 | Precisiones de alcance | Indicar decisiones ratificadas y límites del recorrido en esta versión |
 
 ### Significado de los identificadores de las historias de usuario
@@ -67,7 +66,7 @@ Por ejemplo, **HU-D09** identifica la novena historia del grupo Deportista. El n
 | RN14 | Check-in por cercanía y fotografía de llegada forman parte del diseño; no sustituyen pago ni confirmación de reserva. | Funciones acordadas; detalle PV08 |
 | RN15 | El horario tiene inicio y fin. Al terminar se informa fin de tiempo; el establecimiento confirma cierre y puede enviar aviso de salida. No se exige confirmación del deportista ni se amplía el horario automáticamente. | Acordada; elegibilidad de reseña PV08 |
 | RN16 | Ubicación, mapas, sensores, cámara, galería, contactos y notificaciones se usan en sus contextos y con permisos cuando correspondan. Se muestran alternativas ante permisos denegados o recursos no disponibles. | Acordada |
-| RN17 | La entrega 1 usa mocks de autenticación y backend y operaciones financieras ficticias. Las pantallas distinguen carga, éxito, error y vacío cuando aplican. No se requieren credenciales o datos financieros reales. | Enunciado de entrega y decisiones del equipo |
+| RN17 | La aplicación usa mocks de autenticación y backend y operaciones financieras ficticias. Las pantallas distinguen carga, éxito, error y vacío cuando aplican. No se requieren credenciales o datos financieros reales. | Decisiones de alcance del producto |
 | RN18 | Reportes y moderación tienen responsable, motivo y resultado. Un reporte no prueba por sí solo una infracción ni genera sanción automática. | Función acordada; alcance de diseño PV10 |
 
 ## 4. Estados y secuencias del diseño
@@ -273,7 +272,7 @@ Cuenta de deportista creada; ningún establecimiento se registra con esa cuenta.
 
 [HU-C03](#hu-c03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Registro de deportista; éxito, validación de edad y correo duplicado. Mock de creación de cuenta. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -334,7 +333,7 @@ Cuenta con rol Establecimiento y resultado o solicitud de validación; no se pub
 
 [HU-E01](#hu-e01), [HU-A01](#hu-a01), [HU-A02](#hu-a02).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Registro de negocio y consulta NIT con resultados ficticios: válido, no encontrado y revisión pendiente. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -396,7 +395,7 @@ Sesión iniciada y navegación limitada a su rol.
 
 [HU-C01](#hu-c01), [HU-C02](#hu-c02), [HU-C06](#hu-c06).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Login y destinos de los tres roles; mocks de éxito y error. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -461,7 +460,7 @@ Recuperación simulada completada o solicitud pendiente, sin cambiar el rol.
 
 [HU-C03](#hu-c03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Solicitud, confirmación y nueva contraseña; sin envío de correo real. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -524,7 +523,7 @@ Perfil actualizado sin modificación del rol.
 
 [HU-C03](#hu-c03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Perfil editable y selector de origen de foto; datos ficticios y estados de permisos. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -582,7 +581,7 @@ Sesión cerrada; historial y datos del negocio no se eliminan.
 
 [HU-C03](#hu-c03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Acción de cerrar sesión y retorno al login. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -644,7 +643,7 @@ Categoría seleccionada y servicios correspondientes visibles.
 
 [HU-C03](#hu-c03), [HU-D03](#hu-d03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Inicio de catálogo, doce categorías y listado vacío con mock. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -714,7 +713,7 @@ Resultados coherentes con los filtros aplicados.
 
 [HU-D01](#hu-d01), [HU-D03](#hu-d03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Buscador, filtros y resultados con combinaciones de datos ficticios. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -774,7 +773,7 @@ Información del servicio consultada sin crear una reserva.
 
 [HU-D04](#hu-d04), [HU-D19](#hu-d19).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Ficha de establecimiento y servicio; condiciones visibles, galería y estado sin reseñas. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -834,7 +833,7 @@ Horario elegido con información de disponibilidad, sin garantía de confirmaci�
 
 [HU-D06](#hu-d06), [HU-D07](#hu-d07), [HU-D32](#hu-d32).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Calendario y horarios libres, apartados, completos y en espera. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -894,7 +893,7 @@ Establecimiento seleccionado desde el mapa.
 
 [HU-D03](#hu-d03), [HU-D27](#hu-d27).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Mapa de demostración y tarjetas vinculadas; permisos concedidos y denegados. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -965,7 +964,7 @@ Solicitud registrada; no se considera una reserva pagada ni confirmada.
 
 [HU-D04](#hu-d04), [HU-D08](#hu-d08), [HU-D32](#hu-d32), [HU-E06](#hu-e06).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Resumen y envío; casos sin cruce, con cruce y entrada en fila. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1028,7 +1027,7 @@ Solicitud de un cupo registrada sin exceder la capacidad de la sesión.
 
 [HU-D04](#hu-d04), [HU-D08](#hu-d08), [HU-E06](#hu-e06).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Ficha de clase con capacidad y solicitudes; estados con cupo y en espera. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1092,7 +1091,7 @@ Estado actual y acciones válidas visibles.
 
 [HU-D06](#hu-d06), [HU-D07](#hu-d07), [HU-D09](#hu-d09), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Listado y detalle: pendiente, en fila, habilitada para pago, rechazada y vencida. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1162,7 +1161,7 @@ Pago ficticio exitoso asociado a una reserva confirmada, o fallo sin confirmaci�
 
 [HU-D08](#hu-d08), [HU-E08](#hu-e08), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Pasarela ficticia con éxito, rechazo, vencimiento y comprobante; sin cobros reales. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1222,7 +1221,7 @@ Historial consultado con acciones coherentes con cada estado.
 
 [HU-D09](#hu-d09), [HU-D11](#hu-d11), [HU-D13](#hu-d13), [HU-D31](#hu-d31).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Lista, detalle, vacío y actividad con horario finalizado pendiente de cierre. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1286,7 +1285,7 @@ Reserva cancelada o conservada con motivo; reembolso separado del hecho de cance
 
 [HU-D10](#hu-d10), [HU-D12](#hu-d12), [HU-E09](#hu-e09).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Confirmación con condiciones, cancelación elegible y no elegible. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1347,7 +1346,7 @@ Estado de reembolso consultado sin movimiento de dinero real.
 
 [HU-D11](#hu-d11), [HU-D16](#hu-d16), [HU-E09](#hu-e09), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Detalle de devolución y aviso de realizada, con datos enmascarados de demo. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1407,7 +1406,7 @@ Posición y siguiente acción visibles; el avance solo no habilita pago.
 
 [HU-D06](#hu-d06), [HU-D07](#hu-d07), [HU-D08](#hu-d08), [HU-E13](#hu-e13).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Fila con tres solicitantes ficticios, avance y estado pendiente de aceptación. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1473,7 +1472,7 @@ Reserva publicada; titular original conservado mientras la transferencia no term
 
 [HU-D10](#hu-d10), [HU-D14](#hu-d14), [HU-D17](#hu-d17).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Publicación con condiciones y escenarios elegible/no elegible. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1534,7 +1533,7 @@ Oferta consultada sin aprobación ni cambio de titular.
 
 [HU-D13](#hu-d13), [HU-D15](#hu-d15).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Listado y detalle de ofertas ficticias con disponibilidad actualizada. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1601,7 +1600,7 @@ Interés registrado con aceptación del destinatario; titular original sin cambi
 
 [HU-D14](#hu-d14), [HU-E10](#hu-e10), [HU-D17](#hu-d17).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Solicitud de transferencia y estados pendiente, incompatible y no disponible. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1672,7 +1671,7 @@ Transferencia completada con un único titular y devolución gestionable, o sin 
 
 [HU-D15](#hu-d15), [HU-E10](#hu-e10), [HU-D12](#hu-d12).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Pago de transferencia, éxito y rechazo; comprobantes ficticios para cada parte. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1732,7 +1731,7 @@ Seguimiento visible con información correspondiente al participante.
 
 [HU-D13](#hu-d13), [HU-D15](#hu-d15), [HU-D16](#hu-d16), [HU-E10](#hu-e10).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Línea de estados y detalle por propietario/destinatario. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1796,7 +1795,7 @@ Conversación accesible únicamente a sus participantes, con mensajes y estado d
 
 [HU-C03](#hu-c03), [HU-C08](#hu-c08).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Listado de chats, chat individual y envío simulado exitoso/fallido. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1859,7 +1858,7 @@ Consulta enviada al establecimiento correcto.
 
 [HU-D03](#hu-d03), [HU-E11](#hu-e11).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Chat de atención vinculado a negocio o reserva; respuesta ficticia. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1922,7 +1921,7 @@ Comunidad privada creada con el creador como integrante responsable.
 
 [HU-D21](#hu-d21), [HU-D24](#hu-d24).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Crear comunidad y pantalla inicial sin integrantes adicionales. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -1985,7 +1984,7 @@ Invitaciones pendientes; ninguna persona entra sin aceptar.
 
 [HU-D20](#hu-d20), [HU-D22](#hu-d22), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Selector de invitados y lista de invitaciones aceptadas/pendientes/rechazadas. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2047,7 +2046,7 @@ Invitación respondida y membresía creada solo ante aceptación.
 
 [HU-D21](#hu-d21), [HU-D23](#hu-d23).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Detalle de invitación con aceptar/rechazar y estado no vigente. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2107,7 +2106,7 @@ Mensaje visible a los integrantes autorizados.
 
 [HU-D20](#hu-d20), [HU-D22](#hu-d22), [HU-D24](#hu-d24).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Chat grupal con autores ficticios y acceso denegado. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2174,7 +2173,7 @@ Datos o integrantes actualizados con control de acceso.
 
 [HU-D20](#hu-d20), [HU-D21](#hu-d21), [HU-D25](#hu-d25).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Edición y gestión de miembros con confirmación de retiro. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2237,7 +2236,7 @@ Membresía terminada, sin borrar por esta acción el grupo de otros integrantes.
 
 [HU-D23](#hu-d23), [HU-D24](#hu-d24).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Diálogo de salida y listado actualizado. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2300,13 +2299,13 @@ Invitación simulada a personas seleccionadas; sin acceso masivo ni envío real 
 
 [HU-D21](#hu-d21), [HU-D22](#hu-d22).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Selección con contactos ficticios, permiso denegado y vista previa. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
 **Precisiones de alcance**
 
-En esta entrega se muestra vista previa y resultado ficticio, sin envío real. Invitaciones a comunidades solo por su administrador; una invitación a actividad no reserva por el destinatario.
+La invitación externa utiliza vista previa y resultado ficticio, sin envío real. Invitaciones a comunidades solo por su administrador; una invitación a actividad no reserva por el destinatario.
 
 ---
 
@@ -2362,7 +2361,7 @@ Orientación consultada sin alterar la reserva.
 
 [HU-D05](#hu-d05), [HU-D28](#hu-d28).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Ruta de demostración, origen manual y estado no disponible; proveedor pendiente. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2423,7 +2422,7 @@ Orientación visual consultada; no se confirma check-in automáticamente.
 
 [HU-D27](#hu-d27).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Brújula con valores simulados y estado sin sensor. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2486,7 +2485,7 @@ Llegada registrada o rechazada con motivo; no sustituye pago ni cierre.
 
 [HU-D10](#hu-d10), [HU-D30](#hu-d30), [HU-E07](#hu-e07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Check-in cercano/lejano y permiso denegado, con coordenadas ficticias. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2550,13 +2549,13 @@ Fotografía vinculada al check-in correspondiente cuando se guarda exitosamente.
 
 [HU-D29](#hu-d29).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Captura y previsualización simuladas, cancelar y fallo; no se requiere foto real. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
 **Precisiones de alcance**
 
-Fotografía recomendada y opcional. El almacenamiento de producción no se implementa en esta entrega.
+Fotografía recomendada y opcional. La fotografía utiliza almacenamiento simulado.
 
 ---
 
@@ -2613,7 +2612,7 @@ Reseña asociada a experiencia elegible y visible en la ficha.
 
 [HU-D10](#hu-d10), [HU-E07](#hu-e07), [HU-E12](#hu-e12).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Formulario de 1 a 5, éxito, puntuación inválida y actividad no elegible. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2678,7 +2677,7 @@ Avisos consultados y estado de lectura actualizado por cuenta.
 
 [HU-D08](#hu-d08), [HU-D12](#hu-d12), [HU-D17](#hu-d17), [HU-E13](#hu-e13).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Bandeja con aceptación, pago, vencimiento, avance de fila y reembolso; avisos simulados. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2738,7 +2737,7 @@ Reporte pendiente de revisión; no sanciona automáticamente a la persona report
 
 [HU-A03](#hu-a03), [HU-A04](#hu-a04).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Formulario y confirmación con reporte ficticio; validación de campos. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2801,7 +2800,7 @@ Datos corregidos y revisión actualizada; publicación condicionada a validació
 
 [HU-C02](#hu-c02), [HU-A01](#hu-a01), [HU-A02](#hu-a02).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Estado pendiente, rechazado y validado; edición y reenvío. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2861,7 +2860,7 @@ Ficha actualizada sin acceder a negocios de otras cuentas.
 
 [HU-E01](#hu-e01), [HU-D03](#hu-d03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Edición, galería de demo, selector de ubicación y errores. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2922,7 +2921,7 @@ Servicio propio guardado con modalidad y datos válidos.
 
 [HU-E02](#hu-e02), [HU-E04](#hu-e04).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Formulario de cancha y clase; error de precio y negocio pendiente. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -2984,7 +2983,7 @@ Horarios y capacidad válidos, respetando asignaciones existentes.
 
 [HU-E03](#hu-e03), [HU-D04](#hu-d04).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Calendario de establecimiento con horario libre, apartado, completo y bloqueado. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3049,7 +3048,7 @@ Condiciones disponibles antes de solicitar y pagar.
 
 [HU-D03](#hu-d03), [HU-D09](#hu-d09), [HU-D11](#hu-d11).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Editor con plazo configurable y vista previa de condiciones. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3112,7 +3111,7 @@ Solicitud aceptada pendiente de pago o rechazada; aceptación no equivale a pago
 
 [HU-D06](#hu-d06), [HU-D07](#hu-d07), [HU-E05](#hu-e05), [HU-D09](#hu-d09).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Bandeja de solicitudes, aceptar/rechazar y recurso apartado. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3180,7 +3179,7 @@ Actividad cerrada por el establecimiento; el deportista no debe confirmar su sal
 
 [HU-D10](#hu-d10), [HU-D29](#hu-d29), [HU-D31](#hu-d31), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Agenda, fin de horario, aviso de salida y cierre manual; reloj de demo controlable. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3240,7 +3239,7 @@ Estado financiero simulado visible sin revelar credenciales de pago.
 
 [HU-D09](#hu-d09), [HU-E07](#hu-e07), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Listado de pagos y comprobante con datos ficticios enmascarados. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3305,7 +3304,7 @@ Reembolso registrado una sola vez con aviso al beneficiario cuando se realiza.
 
 [HU-D11](#hu-d11), [HU-D12](#hu-d12), [HU-D16](#hu-d16), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Panel de devoluciones y confirmación simulada con fallo y éxito. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3365,7 +3364,7 @@ Aprobación o rechazo registrado; aún no cambia titular sin pago exitoso propue
 
 [HU-D15](#hu-d15), [HU-D16](#hu-d16), [HU-D17](#hu-d17).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Bandeja y detalle de transferencias con aprobación/rechazo. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3426,7 +3425,7 @@ Respuesta incorporada al canal de atención correcto.
 
 [HU-D19](#hu-d19).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Bandeja y chat del establecimiento con datos ficticios. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3487,7 +3486,7 @@ Respuesta del negocio asociada a la reseña sin alterar la opinión original.
 
 [HU-D31](#hu-d31), [HU-C08](#hu-c08).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Listado y formulario de respuesta, sin reseñas y error. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3554,7 +3553,7 @@ Siguiente turno propuesto automáticamente y pago habilitado solo después de ac
 
 [HU-E06](#hu-e06), [HU-E05](#hu-e05), [HU-D32](#hu-d32), [HU-D09](#hu-d09), [HU-C07](#hu-c07).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Escenario Juan Carlos vence y otro solicitante pasa a revisión; aviso y nueva aceptación. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3617,7 +3616,7 @@ Expediente consultado sin aprobarlo por el simple hecho de abrirlo.
 
 [HU-C02](#hu-c02), [HU-A02](#hu-a02).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Bandeja y expediente ficticio de validación. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3680,7 +3679,7 @@ Validación decidida y comunicada; la consulta ficticia no equivale a certificac
 
 [HU-A01](#hu-a01), [HU-E01](#hu-e01), [HU-E03](#hu-e03).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Decisión, motivo y resultado aprobado/rechazado con mock. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3740,7 +3739,7 @@ Reporte consultado con contexto disponible, sin sanción automática.
 
 [HU-C08](#hu-c08), [HU-A04](#hu-a04).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Bandeja y detalle de reporte ficticio, incluido contenido no disponible. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3805,7 +3804,7 @@ Reporte resuelto con decisión trazable y efecto definido.
 
 [HU-A03](#hu-a03), [HU-C08](#hu-c08).
 
-**Entrega 1: pantallas, navegación y simulación**
+**Interfaz, navegación y simulación**
 
 Resolución con motivo; demo de descartar o retirar contenido. El recorrido se demuestra con mocks; no acredita integración real de servicios.
 
@@ -3834,7 +3833,7 @@ Para esta versión: descartar con motivo o retirar el contenido reportado. No se
 | Avisos de aceptación, pago, vencimiento y reembolso | HU-C07, HU-E13, HU-D09, HU-E09 |
 | Reseñas y moderación | HU-D31, HU-E12, HU-C08, HU-A03, HU-A04 |
 
-## 9. Cierre documental y preparación de la exposición
+## 9. Consistencia y trazabilidad
 
 ### Resultado de la revisión
 
@@ -3846,9 +3845,12 @@ Para esta versión: descartar con motivo o retirar el contenido reportado. No se
 | Acuerdos críticos | Fila, plazos, transferencias, sucesión y condiciones de devolución incorporados |
 | Ambigüedades | Las decisiones de negocio y los criterios de diseño se distinguen; los flujos principales ya no remiten a un comportamiento indefinido |
 | Alcance | Autenticación y backend con mocks; pagos y devoluciones ficticios; marcador y torneos excluidos |
-| Implementación | No evaluada por este documento; pantallas y pruebas de recorridos aún deben realizarse |
+| Implementación | Prototipo y aplicación Android desarrollados; este documento especifica los criterios y no constituye un informe de pruebas |
 
+### Relaciones entre recorridos
 
-### Límite del cierre
+- **Reserva:** HU-D06 o HU-D07 → HU-E06 → HU-D09. El vencimiento se relaciona con HU-E13 y HU-D32.
+- **Transferencia:** HU-D13 → HU-D15 → HU-E10 → HU-D16 → HU-E09. Aceptación, pago y devolución son hechos distintos.
+- **Comunidad:** HU-D20 → HU-D21 → HU-D22 → HU-D23. Sucesión y salida se describen en HU-D24 y HU-D25.
 
-Esta revisión cierra la redacción de las historias para la entrega de diseño. No implica que estén implementadas ni que toda la entrega esté terminada: falta vincular prototipos, diagrama de clases y navegación Android, probar sus recorridos y revisar su coherencia con el resto de documentación técnica. La selección final del formato de sustentación se mantiene para cuando el equipo complete la entrega.
+El cierre por horario y la confirmación del establecimiento se describen en HU-E07. Cada criterio Dado / Cuando / Entonces identifica el resultado observable del recorrido.

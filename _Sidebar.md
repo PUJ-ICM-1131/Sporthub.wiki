@@ -9,6 +9,6 @@
 - [Arquitectura](Arquitectura)
 - [Modelo de datos](Modelo-de-datos)
 - [Diagrama de clases](Diagrama-de-clases)
-- [Entregables](Entregables)
+- [Componentes del proyecto](Entregables)
 
 [Seguimiento en issues](https://github.com/PUJ-ICM-1131/Sporthub/issues)

@@ -81,11 +81,11 @@ Esta página recoge las decisiones acordadas para SportHub y sirve de base para 
 | Contactos | Invitar personas a participar en actividades o comunidades |
 | Notificaciones | Informar cambios de reservas, transferencias y reembolsos |
 
-Se solicitarán los permisos correspondientes cuando se necesiten. Las pantallas deben contemplar permisos denegados y recursos no disponibles. En esta entrega se diseña la experiencia; la integración real de hardware y servicios se verificará contra el enunciado completo del curso en la etapa correspondiente.
+Se solicitarán los permisos correspondientes cuando se necesiten. Las pantallas deben contemplar permisos denegados y recursos no disponibles. El uso de recursos móviles debe respetar los permisos del sistema y ofrecer alternativas cuando no estén disponibles.
 
-## Qué se demuestra en la entrega 1
+## Interfaces y simulación
 
-Prototipos y pantallas Android con navegación para los casos de uso del alcance acordado, incluyendo los tres roles. Autenticación, backend, pagos y reembolsos se representan mediante mocks y datos ficticios. No se exige aquí una infraestructura productiva.
+El prototipo navegable y la aplicación Android están desarrollados y organizan la navegación por historias de usuario y por los tres roles. Autenticación, backend, pagos y reembolsos se representan mediante mocks y datos ficticios.
 
 ## Ampliaciones futuras
 
@@ -98,4 +98,4 @@ La modularidad debe facilitar estas ampliaciones. No forman parte de los flujos 
 
 Las [57 historias de usuario](Historias-de-usuario) contienen 227 criterios de aceptación y detallan flujos, alternativas, resultados y demostración mediante mocks.
 
-La revisión documental incorporó las decisiones de fila, transferencias, sucesión de comunidades y devoluciones. La sección 5 distingue esos acuerdos de los criterios de diseño que concretan esta versión. Las historias están preparadas para entrega y exposición como especificación; su implementación y prueba en Android siguen pendientes.
+La revisión documental incorporó las decisiones de fila, transferencias, sucesión de comunidades y devoluciones. La sección 5 distingue esos acuerdos de los criterios de diseño que concretan esta versión. Las historias documentan el comportamiento esperado del producto y sus criterios de aceptación.

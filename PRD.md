@@ -20,6 +20,6 @@ La especificación comprobable está formada por las [57 historias y 227 criteri
 | Cierre y reseña | Fin del horario y cierre del negocio son distintos; check-in y fotografía no obligatorios |
 | Moderación | Decisión motivada y trazable; reportar no sanciona automáticamente |
 
-## Criterio de aceptación de la entrega
+## Interfaces y comportamiento
 
-La wiki presenta propuesta, historias, modelo UML y prototipo. La entrega del curso también exige navegación en Android con autenticación y backend simulados. La verificación del diseño (documentación de trabajo local) distingue evidencia del prototipo de integración Android. La presentación se realiza en un máximo de diez minutos y puede apoyarse directamente en esta wiki.
+El prototipo navegable y la aplicación Android están desarrollados. Las historias de usuario especifican las pantallas, estados, alternativas y resultados esperados. La autenticación y el backend utilizan mocks; los pagos y devoluciones son simulados. Los criterios de aceptación definen cómo verificar cada recorrido.

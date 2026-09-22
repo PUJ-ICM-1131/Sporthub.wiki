@@ -82,10 +82,10 @@ Los tres integrantes participan como desarrolladores. La distribución de tareas
 
 ## Enfoque de desarrollo
 
-La base propuesta es **Kotlin con XML Views en Android**, con separación entre interfaz, lógica y datos. Para la entrega de diseño se utilizarán datos de demostración y mocks de autenticación y backend.
+La base propuesta es **Kotlin con XML Views en Android**, con separación entre interfaz, lógica y datos. La aplicación utiliza datos de demostración y mocks de autenticación y backend.
 
-Las integraciones de servidor se definirán en una etapa posterior. La entrega de diseño presenta interfaces y flujos con datos simulados.
+Las integraciones de servidor se definirán en una etapa posterior. El prototipo y la aplicación Android están desarrollados con interfaces y flujos que utilizan datos simulados.
 
 El marcador deportivo y los torneos quedan como ampliaciones futuras. Se procurará separar las responsabilidades de cuentas, actividades y reservas para facilitar su incorporación, sin incluir sus pantallas en el alcance actual.
 
-**Continúa en:** [Alcance y reglas](Alcance-y-reglas) · [Lean Canvas](Lean-Canvas) · [Entrega 1](Entregables)
+**Continúa en:** [Alcance y reglas](Alcance-y-reglas) · [Lean Canvas](Lean-Canvas) · [Componentes del proyecto](Entregables)
