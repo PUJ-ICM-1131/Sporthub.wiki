@@ -6,12 +6,11 @@ SportHub organiza sus vistas según las tareas de deportistas, establecimientos 
 
 **[Descargar SportHub-Prototipo.zip](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/archivos/SportHub-Prototipo.zip)**
 
-El archivo se encuentra en `archivos/SportHub-Prototipo.zip` dentro del repositorio Git de esta wiki. Contiene el código fuente del prototipo y su guía de uso.
+El archivo se encuentra en `archivos/SportHub-Prototipo.zip` dentro del repositorio Git de esta wiki. Contiene el código fuente del prototipo.
 
 1. Descarga el ZIP desde el enlace anterior.
 2. Extrae la carpeta `SportHub-Prototipo` completa.
 3. Abre `index.html` en un navegador moderno.
-4. Consulta `README.md` para conocer los controles de demostración y las pruebas.
 
 No es necesario instalar paquetes ni compilar para explorar las vistas. Conserva los archivos juntos: la página carga los estilos y scripts de la misma carpeta.
 
@@ -19,7 +18,6 @@ No es necesario instalar paquetes ni compilar para explorar las vistas. Conserva
 |---|---|
 | `index.html` y `styles.css` | Entrada y estilos de la interfaz. |
 | `app.js`, `model.js` y `stories.js` | Vistas, datos simulados, reglas y recorridos. |
-| `README.md` | Instrucciones de navegación y ejecución. |
 | `verify.cjs`, `verify-complete.cjs` y `tests-*.cjs` | Pruebas de reglas y escenarios con Node.js; la verificación completa requiere indicar la ruta al Markdown de historias de usuario. |
 
 ## Vistas por rol
