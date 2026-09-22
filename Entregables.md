@@ -17,4 +17,4 @@ La autenticación y los servicios de backend utilizan mocks. Los pagos y reembol
 
 ## Organización
 
-La wiki mantiene la especificación del producto. El [repositorio principal](https://github.com/PUJ-ICM-1131/Sporthub) concentra el trabajo de desarrollo y los issues permiten gestionar su seguimiento. El prototipo se conserva como recurso de diseño del equipo.
+La wiki mantiene la especificación del producto. El [repositorio principal](https://github.com/PUJ-ICM-1131/Sporthub) concentra el trabajo de desarrollo y los issues permiten gestionar su seguimiento. El prototipo se descarga desde [Diseño de interfaz](Diseno-de-UI).

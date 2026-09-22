@@ -82,7 +82,7 @@ Los tres integrantes participan como desarrolladores. La distribución de tareas
 
 ## Enfoque de desarrollo
 
-La base propuesta es **Kotlin con XML Views en Android**, con separación entre interfaz, lógica y datos. La aplicación utiliza datos de demostración y mocks de autenticación y backend.
+La aplicación utiliza **Kotlin con Jetpack Compose y Material 3 en Android**, con separación entre interfaz, lógica y datos. La aplicación utiliza datos de demostración y mocks de autenticación y backend.
 
 Las integraciones de servidor se definirán en una etapa posterior. El prototipo y la aplicación Android están desarrollados con interfaces y flujos que utilizan datos simulados.
 

@@ -4,7 +4,7 @@
 
 | Capa | Responsabilidad |
 |---|---|
-| Interfaz Android | Kotlin y XML Views; pantallas por rol, navegación, formularios, estados y permisos contextuales |
+| Interfaz Android | Kotlin, Jetpack Compose y Material 3; pantallas por rol, navegación, formularios, estados y permisos contextuales |
 | Aplicación | Coordinar los siete servicios definidos en el [diagrama de clases](Diagrama-de-clases) |
 | Dominio | Cuentas, catálogo, solicitudes, reservas, pagos, transferencias, comunidades e interacción |
 | Adaptadores | Implementar los contratos de autenticación, pasarela y recursos móviles con mocks durante diseño |

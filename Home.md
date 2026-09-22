@@ -5,7 +5,7 @@
 
 SportHub es un proyecto académico de aplicación Android del equipo **Sportec**, orientado a personas de 18 años en adelante. Su punto de partida es Bogotá, con una visión de expansión a otras ciudades y pueblos.
 
-## Explora el proyecto
+## Documentación del proyecto
 
 | Sección | Contenido |
 |---|---|
@@ -13,6 +13,7 @@ SportHub es un proyecto académico de aplicación Android del equipo **Sportec**
 | [Alcance y reglas](Alcance-y-reglas) | Funcionalidades, roles y funcionamiento acordado |
 | [Historias de usuario](Historias-de-usuario) | 57 historias con flujos, reglas y criterios de aceptación |
 | [Diagrama de clases](Diagrama-de-clases) | Análisis del modelo, multiplicidades y fuentes PlantUML |
+| [Diseño de interfaz](Diseno-de-UI) | Vistas por rol, interacción y descarga del prototipo |
 | [Lean Canvas](Lean-Canvas) | Síntesis de la propuesta de producto |
 | [Componentes del proyecto](Entregables) | Documentación, prototipo y aplicación Android |
 
@@ -28,3 +29,15 @@ Esta wiki describe el producto, sus reglas de negocio, historias de usuario y mo
 ## Documentación técnica
 
 [Requisitos de producto](PRD) · [Arquitectura móvil](Arquitectura) · [Modelo conceptual de datos](Modelo-de-datos)
+
+## Código y uso
+
+El [README del repositorio](https://github.com/PUJ-ICM-1131/Sporthub#readme) presenta la aplicación y enlaza su documentación. En [Diseño de interfaz](Diseno-de-UI) se encuentra la descarga del prototipo en ZIP y las instrucciones para abrirlo.
+
+## Roles
+
+- **Deportista:** descubre actividades, gestiona reservas y participa en comunidades.
+- **Establecimiento:** administra servicios, horarios, condiciones y solicitudes.
+- **Administrador:** valida negocios y atiende reportes.
+
+Las cuentas mantienen un rol fijo. La especificación se organiza en 57 historias y 227 criterios de aceptación. Marcadores deportivos y torneos se consideran ampliaciones futuras.
