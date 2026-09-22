@@ -7,7 +7,7 @@ SportHub reúne documentación funcional y técnica, un prototipo navegable y un
 | Propuesta del producto | Problema, objetivos, público, roles y propuesta de valor en [Presentación](Presentación) y [Lean Canvas](Lean-Canvas). |
 | Reglas y requisitos | Funcionamiento del producto en [Alcance y reglas](Alcance-y-reglas) y [PRD](PRD). |
 | Historias de usuario | [57 historias](Historias-de-usuario) con 227 criterios de aceptación que especifican los recorridos y resultados esperados. |
-| Modelo de clases | [Diagrama y documentación](Diagrama-de-clases), con imagen SVG y fuente PlantUML del modelo de dominio. |
+| Modelo de clases | [Diagrama y documentación](Diagrama-de-clases), con imagen png del modelo del dominio. |
 | Prototipo de interfaz | Prototipo navegable desarrollado para representar las pantallas y los flujos de interacción. |
 | Aplicación Android | Aplicación desarrollada con interfaces y navegación para los roles de deportista, establecimiento y administrador. |
 
