@@ -1,0 +1,100 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #526277
+skinparam classBorderColor #334E68
+skinparam classBackgroundColor #F3F8FC
+skinparam classFontColor #17324D
+skinparam packageBorderColor #9CAFC0
+skinparam packageBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFF8E6
+skinparam noteBorderColor #D3AD56
+hide empty members
+
+
+title SportHub | Implementación Android · Identidad y sesión
+
+enum Rol {
+  DEPORTISTA
+  ESTABLECIMIENTO
+  ADMINISTRADOR
+}
+class Cuenta <<data class>> #D9F2E3 {
+  + id: String
+  + uid: String
+  + nombre: String
+  + email: String
+  + rol: Rol
+  + telefono: String [0..1]
+  + negocioId: String [0..1]
+  + activa: Boolean
+  + fotoUri: String [0..1]
+}
+class Autenticacion <<object>> #D9F2E3 {
+  + COLECCION_USUARIOS: String
+  + uidActual(): String [0..1]
+  + iniciarSesion(correo: String, contrasena: String): Cuenta
+  + registrar(nombre: String, email: String, contrasena: String, rol: Rol, telefono: String [0..1], negocioId: String [0..1]): Cuenta
+  + enviarRecuperacion(email: String): void
+  + cerrarSesion(): void
+}
+class Cuentas <<object>> #D9F2E3 {
+  + cuentas: StateFlow<List<Cuenta>>
+  + cargarPerfil(uid: String): Cuenta [0..1]
+  + iniciarEscucha(scope: CoroutineScope, actual: Cuenta): void
+  + detenerEscucha(): void
+  + guardarPerfil(cuenta: Cuenta): void
+  + actualizar(cuenta: Cuenta): void
+  + porId(id: String): Cuenta [0..1]
+  + validarRegistro(nombre: String, email: String, contrasena: String, telefono: String [0..1]): void
+}
+class SesionViewModel #D9F2E3 {
+  + cuenta: StateFlow<Cuenta [0..1]>
+  + restaurando: StateFlow<Boolean>
+  + iniciar(cuenta: Cuenta): void
+  + actualizar(cuenta: Cuenta): void
+  + cerrar(): void
+}
+class LoginViewModel #D9F2E3
+class RegistroDeportistaViewModel #D9F2E3
+class RegistroEstablecimientoViewModel #D9F2E3
+class RecuperarViewModel #D9F2E3
+class FirebaseAuth <<SDK externo>>
+class FirebaseFirestore <<SDK externo>>
+abstract class Usuario {
+  - id: UUID
+  - firebaseUid: String {unique}
+  - fotoPerfil: URI [0..1]
+}
+Cuenta ..> Usuario : representa (uid = firebaseUid; Rol reemplaza los subtipos)
+Cuenta --> "1" Rol
+Autenticacion ..> FirebaseAuth : registro, acceso, recuperación y cierre
+Autenticacion ..> FirebaseFirestore : perfil usuarios/{uid}
+Autenticacion ..> Cuentas : cargarPerfil
+Cuentas ..> FirebaseFirestore : lee y escucha usuarios
+Cuentas "1" o-- "*" Cuenta
+SesionViewModel --> "0..1" Cuenta : sesión actual
+SesionViewModel ..> Autenticacion : restaura y cierra sesión
+SesionViewModel ..> Cuentas : escucha y guarda perfil
+LoginViewModel ..> Autenticacion
+RegistroDeportistaViewModel ..> Autenticacion
+RegistroEstablecimientoViewModel ..> Autenticacion
+RecuperarViewModel ..> Autenticacion
+note right of Autenticacion
+Firebase Authentication administra credenciales y la recuperación por correo.
+El perfil y el rol viven en Firestore (usuarios/{uid}). La clave no se guarda en el perfil.
+Las reglas de Firestore solo permiten crear DEPORTISTA o ESTABLECIMIENTO,
+y no permiten cambiar rol ni estado de la cuenta; el administrador se crea en la consola.
+end note
+note right of Cuenta
+Rol reemplaza los subtipos Deportista, CuentaEstablecimiento y Administrador.
+id es el idApp en cuentas de demostración y el UID en las demás.
+guardarPerfil actualiza nombre y teléfono; la foto se conserva en local.
+end note
+@enduml

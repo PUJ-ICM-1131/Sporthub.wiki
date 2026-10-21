@@ -16,6 +16,10 @@
 diagramas/*
 !diagramas/SportHub-Clases.svg
 !diagramas/SportHub-Clases.puml
+!diagramas/SportHub-Clases.png
+!diagramas/SportHub-Movil-*.puml
+!diagramas/SportHub-Movil-*.svg
+!diagramas/SportHub-Movil-*.png
 !Diseno-de-UI.md
 !archivos/
 archivos/*

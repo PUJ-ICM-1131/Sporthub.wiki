@@ -1,0 +1,101 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #526277
+skinparam classBorderColor #334E68
+skinparam classBackgroundColor #F3F8FC
+skinparam classFontColor #17324D
+skinparam packageBorderColor #9CAFC0
+skinparam packageBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFF8E6
+skinparam noteBorderColor #D3AD56
+hide empty members
+
+
+title SportHub | Implementación Android · Fotografías, notificaciones y comunidades
+
+class FotosLocales <<object>> #D9F2E3 {
+  + iniciar(context: Context): void
+  + importar(uri: Uri): String
+  + asociar(tipo: String, id: String, uri: String [0..1]): void
+  + obtener(tipo: String, id: String): String [0..1]
+  + guardarGaleria(id: String, fotos: String [*]): void
+  + obtenerGaleria(id: String): String [*]
+}
+class SelectorFoto <<Compose>> #D9F2E3 {
+  + abrirCamara(): void
+  + importar(uri: Uri, esCaptura: Boolean): void
+  + limpiarCaptura(): void
+}
+class CarruselFotos <<Compose>> #D9F2E3
+class AlmacenamientoPrivado <<archivos locales>>
+class FileProvider <<API Android>>
+class PhotoPicker <<API Android>>
+class Notificaciones <<object>> #D9F2E3 {
+  + notificaciones: StateFlow<List<Notificacion>>
+  + evento(usuarioId: String [0..1], mensaje: Int, ruta: String [0..1], argumento: String [0..1]): void
+  + publicar(usuarioId: String, titulo: String, texto: String, ruta: String [0..1], argumento: String [0..1]): void
+  + retirar(ruta: String, argumento: String, usuarioId: String): void
+  + marcarLeida(id: String): void
+}
+class AvisosSistema <<Compose>> #D9F2E3
+class PermisoNotificacionesAlEntrar <<Compose>> #D9F2E3
+class NotificationManager <<API Android>>
+class Comunidades <<object>> #D9F2E3 {
+  + crear(nombre: String, descripcion: String, creadorId: String, fotoUri: String [0..1]): Comunidad
+  + editar(comunidadId: String, nombre: String, descripcion: String, usuarioId: String, fotoUri: String [0..1]): void
+  + invitar(comunidadId: String, invitadoId: String, usuarioId: String): void
+  + responderInvitacion(id: String, usuarioId: String, aceptar: Boolean): void
+  + cederAdministracion(comunidadId: String, nuevoAdminId: String, usuarioId: String): void
+  + esMiembro(comunidadId: String, usuarioId: String): Boolean
+}
+abstract class Usuario {
+  - id: UUID
+  - firebaseUid: String {unique}
+  - fotoPerfil: URI [0..1]
+}
+class ComunidadPrivada {
+  - foto: URI [0..1]
+}
+abstract class ActividadReservable {
+  - fotos: URI [0..8] {ordered}
+}
+class CheckIn {
+  - foto: URI [0..1]
+}
+class Notificacion
+class InvitacionComunidad
+SelectorFoto ..> FileProvider : URI para la cámara
+SelectorFoto ..> PhotoPicker : galería
+SelectorFoto ..> FotosLocales : importar
+FotosLocales ..> AlmacenamientoPrivado : filesDir/fotografias y SharedPreferences
+FotosLocales ..> Usuario : fotoPerfil (tipo cuenta)
+FotosLocales ..> ComunidadPrivada : foto (tipo comunidad)
+FotosLocales ..> ActividadReservable : fotos y portada (galería)
+FotosLocales ..> CheckIn : foto (tipo reserva)
+CarruselFotos ..> ActividadReservable : muestra fotos
+Notificaciones ..> Notificacion
+AvisosSistema ..> Notificaciones : observa
+AvisosSistema ..> NotificationManager : canal actividad
+PermisoNotificacionesAlEntrar ..> NotificationManager : permiso POST_NOTIFICATIONS
+Comunidades ..> ComunidadPrivada
+Comunidades ..> InvitacionComunidad
+Comunidades ..> Notificaciones : avisa invitaciones y respuestas
+note right of FotosLocales
+Cámara con TakePicture y FileProvider; galería con Photo Picker.
+importar copia la imagen a filesDir/fotografias y asociar guarda la referencia
+por tipo e id (cuenta, comunidad, servicio, reserva) para recuperarla al reiniciar.
+Un servicio admite hasta 8 fotos y su portada es la primera. No se suben a Firestore.
+end note
+note right of Notificaciones
+Los avisos viven en memoria. AvisosSistema los publica como notificación
+del sistema si POST_NOTIFICATIONS está concedido (API 33 o superior).
+No se usa Firebase Cloud Messaging.
+end note
+@enduml

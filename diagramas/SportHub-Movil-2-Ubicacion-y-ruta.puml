@@ -1,0 +1,173 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #526277
+skinparam classBorderColor #334E68
+skinparam classBackgroundColor #F3F8FC
+skinparam classFontColor #17324D
+skinparam packageBorderColor #9CAFC0
+skinparam packageBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFF8E6
+skinparam noteBorderColor #D3AD56
+hide empty members
+
+
+title SportHub | Implementación Android · Ubicación, mapa y ruta
+
+class Coordenada <<valor>> #D9F2E3 {
+  + latitud: Double
+  + longitud: Double
+}
+class Origen <<valor>> #D9F2E3 {
+  + nombre: String
+  + latitud: Double
+  + longitud: Double
+  + esPosicionActual: Boolean
+}
+class PosicionActual <<valor>> #D9F2E3 {
+  + latitud: Double
+  + longitud: Double
+  + instante: Long
+  + precisionMetros: Float [0..1]
+  + esFiable(ahora: Long): Boolean
+}
+class "Ubicacion (object)" as UbicacionEstado <<object>> #D9F2E3 {
+  + posicionActual: StateFlow<PosicionActual [0..1]>
+  + origen: StateFlow<Origen>
+  + origenDefinido: StateFlow<Boolean>
+  + destino: StateFlow<String [0..1]>
+  + actualizarPosicion(latitud: Double, longitud: Double, instante: Long, precisionMetros: Float [0..1]): void
+  + borrarPosicion(): void
+  + marcarOrigen(latitud: Double, longitud: Double): void
+  + fijarDestino(negocioId: String [0..1]): void
+  + distanciaKm(origen: Origen, lat: Double, lng: Double): Double
+  + rumboGrados(origen: Origen, lat: Double, lng: Double): Double
+}
+enum ModoViaje {
+  CAMINANDO
+  BICICLETA
+  CARRO
+}
+class Trayecto <<valor>> #D9F2E3 {
+  + negocioId: String
+  + modo: ModoViaje
+  + inicio: Coordenada
+  + puntos: Coordenada [2..*] {ordered}
+  + distanciaMetros: Double
+  + duracionSegundos: Double
+  + estimado: Boolean
+}
+class Trayectos <<object>> #D9F2E3 {
+  + DESVIO_MAXIMO_M: Double
+  + actual: StateFlow<Trayecto [0..1]>
+  + modo: StateFlow<ModoViaje>
+  + elegirModo(modo: ModoViaje): void
+  + guardar(trayecto: Trayecto): void
+  + olvidar(): void
+  + vigente(negocioId: String, modo: ModoViaje, origen: Coordenada, trayecto: Trayecto [0..1]): Trayecto [0..1]
+  + estimado(negocioId: String, modo: ModoViaje, origen: Coordenada, destino: Coordenada): Trayecto
+}
+class DireccionesMapbox <<object>> #D9F2E3 {
+  + tokenValido(token: String): Boolean
+  + consultar(token: String, negocioId: String, modo: ModoViaje, origen: Coordenada, destino: Coordenada): Trayecto [0..1]
+}
+class RastreadorUbicacion #D9F2E3 {
+  + iniciar(): void
+  + detener(): void
+}
+class Geo <<object>> #D9F2E3 {
+  + distanciaMetros(a: Coordenada, b: Coordenada): Double
+  + distanciaAlTrazado(punto: Coordenada, trazado: Coordenada [*]): Double
+  + restanteMetros(punto: Coordenada, trazado: Coordenada [*]): Double
+  + circulo(centro: Coordenada, radioKm: Double, lados: Int): Coordenada [*]
+  + encuadre(puntos: Coordenada [*]): Pair
+}
+class CriteriosBusqueda <<data class>> #D9F2E3 {
+  + categoria: String [0..1]
+  + precioMaximo: Int [0..1]
+  + radioKm: Int [0..1]
+}
+class Filtros <<object>> #D9F2E3 {
+  + RADIOS: Int [*]
+  + criterios: StateFlow<CriteriosBusqueda>
+  + aplicar(criterios: CriteriosBusqueda): void
+  + limpiar(): void
+  + cumple(item: ActividadConNegocio, origen: Origen): Boolean
+}
+class SeguimientoUbicacion <<Compose>> #D9F2E3
+class PermisoSistema <<Compose>> #D9F2E3 {
+  + solicitarAlEntrar: Boolean
+  + exigirPrecisa: Boolean
+}
+class MapaMapbox <<Compose>> #D9F2E3
+class MapaScreen <<Compose>> #D9F2E3
+class RutaScreen <<Compose>> #D9F2E3
+class MapboxMaps <<SDK externo>>
+class MapboxDirectionsAPI <<API externa>>
+class FusedLocationProviderClient <<API del dispositivo>>
+class Establecimiento
+class FiltroBusqueda <<valor>> {
+  - centro: Ubicacion [0..1]
+  - radioKm: Decimal [0..1]
+}
+class Ubicacion <<valor>> {
+  - latitud: Decimal
+  - longitud: Decimal
+}
+class BrujulaScreen <<Compose>> #D9F2E3
+Coordenada ..> Ubicacion : implementa el valor
+RastreadorUbicacion ..> FusedLocationProviderClient : lastLocation y actualizaciones
+RastreadorUbicacion ..> UbicacionEstado : publica la posición
+UbicacionEstado --> "0..1" PosicionActual
+UbicacionEstado --> "1" Origen
+Trayectos --> "0..1" Trayecto : actual
+Trayectos --> "1" ModoViaje : modo
+Trayecto --> "1" ModoViaje
+Trayecto --> "2..*" Coordenada : puntos
+Trayecto ..> Establecimiento : destino (negocioId)
+Trayectos ..> Geo : desvío respecto al trazado
+DireccionesMapbox ..> MapboxDirectionsAPI : GET con Ktor
+DireccionesMapbox ..> Trayecto : crea
+SeguimientoUbicacion ..> RastreadorUbicacion : inicia al reanudar, detiene al pausar
+PermisoSistema ..> UbicacionEstado : borra la posición si se deniega
+MapaScreen ..> SeguimientoUbicacion
+MapaScreen ..> PermisoSistema
+MapaScreen ..> UbicacionEstado : origen y distancias
+MapaScreen ..> MapaMapbox
+Filtros --> "1" CriteriosBusqueda : criterios vigentes
+Filtros ..> UbicacionEstado : distancia desde el origen
+CriteriosBusqueda ..> FiltroBusqueda : implementa categoría, precio máximo y radio
+RutaScreen ..> SeguimientoUbicacion
+RutaScreen ..> PermisoSistema
+RutaScreen ..> UbicacionEstado : origen y destino
+RutaScreen ..> Trayectos : conserva la ruta vigente
+RutaScreen ..> DireccionesMapbox : calcula la ruta
+RutaScreen ..> MapaMapbox
+RutaScreen ..> BrujulaScreen : abre
+MapaMapbox ..> MapboxMaps
+BrujulaScreen ..> SeguimientoUbicacion
+BrujulaScreen ..> PermisoSistema : exige ubicación precisa
+BrujulaScreen ..> UbicacionEstado : posición actual
+BrujulaScreen ..> Establecimiento : destino
+note right of Filtros
+La lista de búsqueda aplica radios de 2, 5, 10 o 20 km con Filtros.
+El mapa usa su propio control de rango (desde 0,5 km o sin límite)
+sobre los establecimientos validados con cuenta activa.
+end note
+note right of Trayectos
+La ruta se reutiliza mientras destino y modo coincidan y el origen esté a 60 m
+o menos del trazado. Sin token de Mapbox o sin respuesta, Trayecto.estimado = true
+(línea recta entre origen y destino, que no sigue las calles).
+end note
+note right of PosicionActual
+Fiable si tiene 30 s o menos de antigüedad y precisión de 50 m o menos.
+RastreadorUbicacion pide actualizaciones cada 2 s o 3 m solo con permiso y
+pantalla visible; el origen manual solo se marca si no hay posición real.
+end note
+@enduml

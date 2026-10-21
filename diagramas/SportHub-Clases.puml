@@ -17,11 +17,12 @@ skinparam noteBackgroundColor #FFF8E6
 skinparam noteBorderColor #D3AD56
 hide empty members
 
-title SportHub | Diagrama de clases completo
+title SportHub | Diagrama de clases · versión 1.3 (segunda entrega, implementación verificada)
 
 package "Identidad" {
 abstract class Usuario {
   - id: UUID
+  - firebaseUid: String {unique}
   - nombre: String
   - email: String
   - telefono: String [0..1]
@@ -39,14 +40,7 @@ class CuentaEstablecimiento {
 }
 class Administrador {
 }
-class RecuperacionAcceso {
-  - id: UUID
-  - tokenHash: String
-  - venceEn: Instant
-  - usadaEn: Instant [0..1]
-  + estaVigente(ahora: Instant): Boolean
-  + marcarUtilizada(ahora: Instant): void
-}
+
 }
 package "Catalogo" {
 class FiltroBusqueda <<valor>> {
@@ -88,6 +82,7 @@ abstract class ActividadReservable {
   - id: UUID
   - nombre: String
   - descripcion: String
+  - fotos: URI [0..8] {ordered}
   - precio: Dinero
   - duracionMinutos: Integer
   - estado: EstadoPublicacion
@@ -278,8 +273,9 @@ class ComunidadPrivada {
   - id: UUID
   - nombre: String
   - descripcion: String
+  - foto: URI [0..1]
   - creadaEn: Instant
-  + editarDatos(nombre: String, descripcion: String): void
+  + editarDatos(nombre: String, descripcion: String, foto: URI [0..1]): void
   + puedeAdministrar(usuario: Deportista): Boolean
 }
 class Membresia {
@@ -345,7 +341,6 @@ class Reporte {
 Usuario <|-- Deportista
 Usuario <|-- CuentaEstablecimiento
 Usuario <|-- Administrador
-Usuario "1" -- "0..*" RecuperacionAcceso : solicita
 CuentaEstablecimiento "1" -- "1" Establecimiento : administra
 Establecimiento "1" -- "0..*" ValidacionEstablecimiento : historial de validacion
 Administrador "0..1" -- "0..*" ValidacionEstablecimiento : resuelve / manual obligatorio
@@ -480,10 +475,10 @@ Radio positivo requiere centro valido.
 Filtros combinados; buscar no aparta cupos.
 end note
 legend bottom
-SportHub | Modelo de dominio propuesto, basado en 57 HU
-- atributo privado | + operacion | [0..1] opcional | 0..* historial
-Las multiplicidades se complementan con invariantes del analisis.
-Las enumeraciones estan declaradas al final de este archivo (ocultas).
+Propuesta de diseño, no implementación terminada.
+Azul: modelo existente. Verde: ampliación de la segunda entrega.
+Estados móviles: datos temporales, no tablas ni seguimiento en segundo plano.
+Las firmas expresan responsabilidades; las APIs asíncronas entregan sus resultados mediante estado.
 endlegend
 enum EstadoCuenta {
   ACTIVA
@@ -640,4 +635,341 @@ enum TipoEntidad {
   REPORTE
 }
 remove TipoEntidad
+
+
+package "Implementación Android — segunda entrega (verificada contra develop)" #EAF7EE {
+
+package "Identidad y sesión" #F4FBF6 {
+enum Rol {
+  DEPORTISTA
+  ESTABLECIMIENTO
+  ADMINISTRADOR
+}
+class Cuenta <<data class>> #D9F2E3 {
+  + id: String
+  + uid: String
+  + nombre: String
+  + email: String
+  + rol: Rol
+  + telefono: String [0..1]
+  + negocioId: String [0..1]
+  + activa: Boolean
+  + fotoUri: String [0..1]
+}
+class Autenticacion <<object>> #D9F2E3 {
+  + COLECCION_USUARIOS: String
+  + uidActual(): String [0..1]
+  + iniciarSesion(correo: String, contrasena: String): Cuenta
+  + registrar(nombre: String, email: String, contrasena: String, rol: Rol, telefono: String [0..1], negocioId: String [0..1]): Cuenta
+  + enviarRecuperacion(email: String): void
+  + cerrarSesion(): void
+}
+class Cuentas <<object>> #D9F2E3 {
+  + cuentas: StateFlow<List<Cuenta>>
+  + cargarPerfil(uid: String): Cuenta [0..1]
+  + iniciarEscucha(scope: CoroutineScope, actual: Cuenta): void
+  + detenerEscucha(): void
+  + guardarPerfil(cuenta: Cuenta): void
+  + actualizar(cuenta: Cuenta): void
+  + porId(id: String): Cuenta [0..1]
+  + validarRegistro(nombre: String, email: String, contrasena: String, telefono: String [0..1]): void
+}
+class SesionViewModel #D9F2E3 {
+  + cuenta: StateFlow<Cuenta [0..1]>
+  + restaurando: StateFlow<Boolean>
+  + iniciar(cuenta: Cuenta): void
+  + actualizar(cuenta: Cuenta): void
+  + cerrar(): void
+}
+class LoginViewModel #D9F2E3
+class RegistroDeportistaViewModel #D9F2E3
+class RegistroEstablecimientoViewModel #D9F2E3
+class RecuperarViewModel #D9F2E3
+}
+
+package "Ubicación, mapa y ruta" #F4FBF6 {
+class Coordenada <<valor>> #D9F2E3 {
+  + latitud: Double
+  + longitud: Double
+}
+class Origen <<valor>> #D9F2E3 {
+  + nombre: String
+  + latitud: Double
+  + longitud: Double
+  + esPosicionActual: Boolean
+}
+class PosicionActual <<valor>> #D9F2E3 {
+  + latitud: Double
+  + longitud: Double
+  + instante: Long
+  + precisionMetros: Float [0..1]
+  + esFiable(ahora: Long): Boolean
+}
+class "Ubicacion (object)" as UbicacionEstado <<object>> #D9F2E3 {
+  + posicionActual: StateFlow<PosicionActual [0..1]>
+  + origen: StateFlow<Origen>
+  + origenDefinido: StateFlow<Boolean>
+  + destino: StateFlow<String [0..1]>
+  + actualizarPosicion(latitud: Double, longitud: Double, instante: Long, precisionMetros: Float [0..1]): void
+  + borrarPosicion(): void
+  + marcarOrigen(latitud: Double, longitud: Double): void
+  + fijarDestino(negocioId: String [0..1]): void
+  + distanciaKm(origen: Origen, lat: Double, lng: Double): Double
+  + rumboGrados(origen: Origen, lat: Double, lng: Double): Double
+}
+enum ModoViaje {
+  CAMINANDO
+  BICICLETA
+  CARRO
+}
+class Trayecto <<valor>> #D9F2E3 {
+  + negocioId: String
+  + modo: ModoViaje
+  + inicio: Coordenada
+  + puntos: Coordenada [2..*] {ordered}
+  + distanciaMetros: Double
+  + duracionSegundos: Double
+  + estimado: Boolean
+}
+class Trayectos <<object>> #D9F2E3 {
+  + DESVIO_MAXIMO_M: Double
+  + actual: StateFlow<Trayecto [0..1]>
+  + modo: StateFlow<ModoViaje>
+  + elegirModo(modo: ModoViaje): void
+  + guardar(trayecto: Trayecto): void
+  + olvidar(): void
+  + vigente(negocioId: String, modo: ModoViaje, origen: Coordenada, trayecto: Trayecto [0..1]): Trayecto [0..1]
+  + estimado(negocioId: String, modo: ModoViaje, origen: Coordenada, destino: Coordenada): Trayecto
+}
+class DireccionesMapbox <<object>> #D9F2E3 {
+  + tokenValido(token: String): Boolean
+  + consultar(token: String, negocioId: String, modo: ModoViaje, origen: Coordenada, destino: Coordenada): Trayecto [0..1]
+}
+class RastreadorUbicacion #D9F2E3 {
+  + iniciar(): void
+  + detener(): void
+}
+class Geo <<object>> #D9F2E3 {
+  + distanciaMetros(a: Coordenada, b: Coordenada): Double
+  + distanciaAlTrazado(punto: Coordenada, trazado: Coordenada [*]): Double
+  + restanteMetros(punto: Coordenada, trazado: Coordenada [*]): Double
+  + circulo(centro: Coordenada, radioKm: Double, lados: Int): Coordenada [*]
+  + encuadre(puntos: Coordenada [*]): Pair
+}
+class CriteriosBusqueda <<data class>> #D9F2E3 {
+  + categoria: String [0..1]
+  + precioMaximo: Int [0..1]
+  + radioKm: Int [0..1]
+}
+class Filtros <<object>> #D9F2E3 {
+  + RADIOS: Int [*]
+  + criterios: StateFlow<CriteriosBusqueda>
+  + aplicar(criterios: CriteriosBusqueda): void
+  + limpiar(): void
+  + cumple(item: ActividadConNegocio, origen: Origen): Boolean
+}
+}
+
+package "Brújula y sensores" #F4FBF6 {
+class EstadoSensores <<estado temporal>> #D9F2E3 {
+  + acelerometroDisponible: Boolean
+  + magnetometroDisponible: Boolean
+  + activo: Boolean
+  + azimut: Float [0..1]
+  + precisionBaja: Boolean
+  + lecturaValida: Boolean
+}
+class SensoresBrujula <<SensorEventListener>> #D9F2E3 {
+  + estado: StateFlow<EstadoSensores>
+  + iniciar(rotacionPantalla: Int): void
+  + actualizarRotacion(nueva: Int): void
+  + detener(): void
+  + revisarVigencia(): void
+}
+class CalculosBrujula <<object>> #D9F2E3 {
+  + normalizar(grados: Float): Float
+  + diferencia(destino: Float, actual: Float): Float
+  + suavizar(anterior: Float, nuevo: Float): Float
+  + rumbo(latitud: Double, longitud: Double, destinoLatitud: Double, destinoLongitud: Double): Float
+}
+}
+
+package "Fotografías" #F4FBF6 {
+class FotosLocales <<object>> #D9F2E3 {
+  + iniciar(context: Context): void
+  + importar(uri: Uri): String
+  + asociar(tipo: String, id: String, uri: String [0..1]): void
+  + obtener(tipo: String, id: String): String [0..1]
+  + guardarGaleria(id: String, fotos: String [*]): void
+  + obtenerGaleria(id: String): String [*]
+}
+}
+
+package "Permisos y avisos" #F4FBF6 {
+class Notificaciones <<object>> #D9F2E3 {
+  + notificaciones: StateFlow<List<Notificacion>>
+  + evento(usuarioId: String [0..1], mensaje: Int, ruta: String [0..1], argumento: String [0..1]): void
+  + publicar(usuarioId: String, titulo: String, texto: String, ruta: String [0..1], argumento: String [0..1]): void
+  + retirar(ruta: String, argumento: String, usuarioId: String): void
+  + marcarLeida(id: String): void
+}
+class Comunidades <<object>> #D9F2E3 {
+  + crear(nombre: String, descripcion: String, creadorId: String, fotoUri: String [0..1]): Comunidad
+  + editar(comunidadId: String, nombre: String, descripcion: String, usuarioId: String, fotoUri: String [0..1]): void
+  + invitar(comunidadId: String, invitadoId: String, usuarioId: String): void
+  + responderInvitacion(id: String, usuarioId: String, aceptar: Boolean): void
+  + cederAdministracion(comunidadId: String, nuevoAdminId: String, usuarioId: String): void
+  + esMiembro(comunidadId: String, usuarioId: String): Boolean
+}
+class SeguimientoUbicacion <<Compose>> #D9F2E3
+class PermisoSistema <<Compose>> #D9F2E3 {
+  + solicitarAlEntrar: Boolean
+  + exigirPrecisa: Boolean
+}
+class PermisoNotificacionesAlEntrar <<Compose>> #D9F2E3
+class AvisosSistema <<Compose>> #D9F2E3
+}
+
+package "Pantallas y componentes" #F4FBF6 {
+class SelectorFoto <<Compose>> #D9F2E3 {
+  + abrirCamara(): void
+  + importar(uri: Uri, esCaptura: Boolean): void
+  + limpiarCaptura(): void
+}
+class CarruselFotos <<Compose>> #D9F2E3
+class MapaMapbox <<Compose>> #D9F2E3
+class MapaScreen <<Compose>> #D9F2E3
+class RutaScreen <<Compose>> #D9F2E3
+class BrujulaScreen <<Compose>> #D9F2E3
+}
+}
+
+package "Servicios externos y APIs del dispositivo" #F3F3F3 {
+class FirebaseAuth <<SDK externo>>
+class FirebaseFirestore <<SDK externo>>
+class MapboxMaps <<SDK externo>>
+class MapboxDirectionsAPI <<API externa>>
+class FusedLocationProviderClient <<API del dispositivo>>
+class SensorManager <<API del dispositivo>>
+class FileProvider <<API Android>>
+class PhotoPicker <<API Android>>
+class NotificationManager <<API Android>>
+class AlmacenamientoPrivado <<archivos locales>>
+}
+
+Cuenta ..> Usuario : representa (uid = firebaseUid; Rol reemplaza los subtipos)
+Cuenta --> "1" Rol
+Autenticacion ..> FirebaseAuth : registro, acceso, recuperación y cierre
+Autenticacion ..> FirebaseFirestore : perfil usuarios/{uid}
+Autenticacion ..> Cuentas : cargarPerfil
+Cuentas ..> FirebaseFirestore : lee y escucha usuarios
+Cuentas "1" o-- "*" Cuenta
+SesionViewModel --> "0..1" Cuenta : sesión actual
+SesionViewModel ..> Autenticacion : restaura y cierra sesión
+SesionViewModel ..> Cuentas : escucha y guarda perfil
+LoginViewModel ..> Autenticacion
+RegistroDeportistaViewModel ..> Autenticacion
+RegistroEstablecimientoViewModel ..> Autenticacion
+RecuperarViewModel ..> Autenticacion
+
+Coordenada ..> Ubicacion : implementa el valor
+RastreadorUbicacion ..> FusedLocationProviderClient : lastLocation y actualizaciones
+RastreadorUbicacion ..> UbicacionEstado : publica la posición
+UbicacionEstado --> "0..1" PosicionActual
+UbicacionEstado --> "1" Origen
+Trayectos --> "0..1" Trayecto : actual
+Trayectos --> "1" ModoViaje : modo
+Trayecto --> "1" ModoViaje
+Trayecto --> "2..*" Coordenada : puntos
+Trayecto ..> Establecimiento : destino (negocioId)
+Trayectos ..> Geo : desvío respecto al trazado
+DireccionesMapbox ..> MapboxDirectionsAPI : GET con Ktor
+DireccionesMapbox ..> Trayecto : crea
+SeguimientoUbicacion ..> RastreadorUbicacion : inicia al reanudar, detiene al pausar
+PermisoSistema ..> UbicacionEstado : borra la posición si se deniega
+MapaScreen ..> SeguimientoUbicacion
+MapaScreen ..> PermisoSistema
+MapaScreen ..> UbicacionEstado : origen y distancias
+MapaScreen ..> MapaMapbox
+Filtros --> "1" CriteriosBusqueda : criterios vigentes
+Filtros ..> UbicacionEstado : distancia desde el origen
+CriteriosBusqueda ..> FiltroBusqueda : implementa categoría, precio máximo y radio
+RutaScreen ..> SeguimientoUbicacion
+RutaScreen ..> PermisoSistema
+RutaScreen ..> UbicacionEstado : origen y destino
+RutaScreen ..> Trayectos : conserva la ruta vigente
+RutaScreen ..> DireccionesMapbox : calcula la ruta
+RutaScreen ..> MapaMapbox
+RutaScreen ..> BrujulaScreen : abre
+MapaMapbox ..> MapboxMaps
+BrujulaScreen ..> SeguimientoUbicacion
+BrujulaScreen ..> PermisoSistema : exige ubicación precisa
+BrujulaScreen ..> UbicacionEstado : posición actual
+BrujulaScreen ..> SensoresBrujula
+BrujulaScreen ..> CalculosBrujula
+BrujulaScreen ..> Establecimiento : destino
+SensoresBrujula --> "1" EstadoSensores : expone
+SensoresBrujula ..> SensorManager : acelerómetro y magnetómetro
+
+SelectorFoto ..> FileProvider : URI para la cámara
+SelectorFoto ..> PhotoPicker : galería
+SelectorFoto ..> FotosLocales : importar
+FotosLocales ..> AlmacenamientoPrivado : filesDir/fotografias y SharedPreferences
+FotosLocales ..> Usuario : fotoPerfil (tipo cuenta)
+FotosLocales ..> ComunidadPrivada : foto (tipo comunidad)
+FotosLocales ..> ActividadReservable : fotos y portada (galería)
+FotosLocales ..> CheckIn : foto (tipo reserva)
+CarruselFotos ..> ActividadReservable : muestra fotos
+
+Notificaciones ..> Notificacion
+AvisosSistema ..> Notificaciones : observa
+AvisosSistema ..> NotificationManager : canal actividad
+PermisoNotificacionesAlEntrar ..> NotificationManager : permiso POST_NOTIFICATIONS
+Comunidades ..> ComunidadPrivada
+Comunidades ..> InvitacionComunidad
+Comunidades ..> Notificaciones : avisa invitaciones y respuestas
+
+note right of Filtros
+La lista de búsqueda aplica radios de 2, 5, 10 o 20 km con Filtros.
+El mapa usa su propio control de rango (desde 0,5 km o sin límite)
+sobre los establecimientos validados con cuenta activa.
+end note
+note right of Autenticacion
+Firebase Authentication administra credenciales y la recuperación por correo.
+El perfil y el rol viven en Firestore (usuarios/{uid}). La clave no se guarda en el perfil.
+Las reglas de Firestore solo permiten crear DEPORTISTA o ESTABLECIMIENTO,
+y no permiten cambiar rol ni estado de la cuenta; el administrador se crea en la consola.
+end note
+note right of Cuenta
+Rol reemplaza los subtipos Deportista, CuentaEstablecimiento y Administrador.
+id es el idApp en cuentas de demostración y el UID en las demás.
+guardarPerfil actualiza nombre y teléfono; la foto se conserva en local.
+end note
+note right of Trayectos
+La ruta se reutiliza mientras destino y modo coincidan y el origen esté a 60 m
+o menos del trazado. Sin token de Mapbox o sin respuesta, Trayecto.estimado = true
+(línea recta entre origen y destino, que no sigue las calles).
+end note
+note right of PosicionActual
+Fiable si tiene 30 s o menos de antigüedad y precisión de 50 m o menos.
+RastreadorUbicacion pide actualizaciones cada 2 s o 3 m solo con permiso y
+pantalla visible; el origen manual solo se marca si no hay posición real.
+end note
+note right of SensoresBrujula
+Acelerómetro y magnetómetro con getRotationMatrix y remapCoordinateSystem
+según la rotación de pantalla. Sin ambos sensores o sin lectura vigente
+(más de 2 s) no se muestra rumbo. La declinación se aplica en BrujulaScreen.
+end note
+note right of FotosLocales
+Cámara con TakePicture y FileProvider; galería con Photo Picker.
+importar copia la imagen a filesDir/fotografias y asociar guarda la referencia
+por tipo e id (cuenta, comunidad, servicio, reserva) para recuperarla al reiniciar.
+Un servicio admite hasta 8 fotos y su portada es la primera. No se suben a Firestore.
+end note
+note right of Notificaciones
+Los avisos viven en memoria. AvisosSistema los publica como notificación
+del sistema si POST_NOTIFICATIONS está concedido (API 33 o superior).
+No se usa Firebase Cloud Messaging.
+end note
+
 @enduml

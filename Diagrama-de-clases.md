@@ -1,6 +1,6 @@
 # Diagrama de clases · SportHub
 
-**Versión:** 1.2 · Modelo propuesto a partir de la wiki y las 57 historias revisadas.
+**Versión:** 1.3 · Modelo conceptual de las 57 historias, actualizado con la implementación Android de la segunda entrega (rama `develop`).
 
 **Equipo:** Sportec. **Nivel:** dominio y responsabilidades de aplicación; modelo conceptual independiente del esquema de almacenamiento y del código de interfaz.
 
@@ -8,20 +8,22 @@
 
 El modelo representa usuarios, actividades, solicitudes, reservas, horarios y comunicación. Distingue la fila de solicitudes, los plazos de pago, los reintentos, las transferencias y las comunidades privadas.
 
-La propuesta contiene **39 clases de dominio y objetos de valor**, más una vista separada con **7 servicios de aplicación y 3 interfaces externas**. Estas clases no equivalen a pantallas ni a tablas obligatorias. Se publica únicamente el diagrama de clases completo del dominio. Los servicios de aplicación se explican en el texto, sin publicar diagramas adicionales.
+El modelo contiene **38 clases de dominio y objetos de valor**, más una vista separada con **7 servicios de aplicación y 3 interfaces externas**. Estas clases no equivalen a pantallas ni a tablas obligatorias. Se publica el diagrama de clases completo y cuatro vistas de módulo con la implementación Android de la segunda entrega (sección 20). Los servicios de aplicación se explican en el texto.
 
 La revisión traza las **57 historias** a clases o servicios. No se agrega marcador ni torneos. Las decisiones de estructura UML son propuestas de diseño derivadas de los requisitos, no decisiones nuevas sobre quién puede reservar, pagar o recibir devoluciones.
 
 ## 2. Diagrama de clases completo
 
-<img width="4844" height="4463" alt="SportHubDiagramadeClases" src="https://github.com/user-attachments/assets/7c327f85-ae93-4e5c-87e0-1ab126d0db96" />
+![Diagrama de clases completo de SportHub](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Clases.png)
 
 
-La imagen presenta el diagrama de clases del proyecto. Las secciones siguientes describen las entidades, relaciones, estados y responsabilidades del modelo.
+La imagen presenta el diagrama de clases del proyecto; el bloque verde al final reúne las clases de la implementación Android. Su código fuente editable está en `diagramas/SportHub-Clases.puml`. Las secciones siguientes describen las entidades, relaciones, estados y responsabilidades del modelo.
 
 ## 3. Decisiones de modelado
 
-- Usuario abstracto y tres especializaciones excluyentes.
+- Usuario abstracto y tres especializaciones excluyentes. Conserva `id` y añade `firebaseUid`, único, que lo vincula con Firebase Authentication.
+- Se retira RecuperacionAcceso: Firebase envía el correo de recuperación y el modelo no conserva tokens.
+- ActividadReservable admite hasta 8 fotografías ordenadas (la primera es la portada) y ComunidadPrivada una foto opcional.
 - CuentaEstablecimiento administra un Establecimiento; no se gestionan varias sedes en esta versión.
 - Clase abstracta con EspacioDeportivo y ClaseGrupal.
 - ClaseGrupal distingue cupos; Categoria distingue deporte/bienestar.
@@ -45,9 +47,9 @@ La composición de mensajes dentro de una conversación se conserva, permitiendo
 - **Entidad:** identidad y ciclo de vida relevante, como Reserva o Membresia.
 - **Objeto de valor:** datos comparados por contenido, como Dinero o Ubicacion. Sus copias no comparten identidad entre negocio y check-in.
 - **Servicio de aplicación:** coordina varios objetos o permisos, como aceptar una reserva sin producir cruces.
-- **Interfaz externa:** permite sustituir autenticación, pagos o recursos del teléfono por mocks.
+- **Interfaz externa:** permite sustituir autenticación, pagos o recursos del teléfono. Hoy la autenticación usa Firebase y los pagos son mocks.
 
-No se crea una clase por historia. Buscar, filtrar o cerrar sesión son operaciones; un sensor o una ruta no se convierten automáticamente en tablas. Tampoco se agregan Activity, Fragment, ViewModel o adaptadores al dominio: se definirán con las pantallas y la arquitectura Android.
+No se crea una clase por historia. Buscar, filtrar o cerrar sesión son operaciones; un sensor o una ruta no se convierten automáticamente en tablas. Tampoco se agregan Activity, Fragment, ViewModel o adaptadores al dominio: la implementación Android se documenta aparte, en la sección 20.
 
 ### Herencia y rol único
 
@@ -59,7 +61,7 @@ Una futura persistencia podría usar una tabla con discriminador; eso no cambia 
 
 Se incluyen datos que sostienen decisiones de negocio, no getters/setters ni transporte. Las operaciones se muestran por responsabilidad y no son firmas Kotlin compilables. `Instant`, `Duration`, `Decimal`, `UUID` y `URI` son tipos conceptuales. `[0..1]` expresa multiplicidad opcional; `[0..*]`, una colección que puede estar vacía. Todas las operaciones indican los tipos de sus parámetros y su retorno. `void` se usa como convención de ausencia de valor de retorno. `Dinero` incluye importe decimal y moneda, sin `double`.
 
-Las credenciales se resuelven por ProveedorAutenticacion. RecuperacionAcceso conserva hash y caducidad de un token, no contraseñas. Los pagos contienen información ficticia enmascarada y referencias de demostración.
+Las credenciales se resuelven por ProveedorAutenticacion, implementado con Firebase Authentication; la recuperación de acceso la envía Firebase por correo y el modelo no conserva contraseñas ni tokens. Los pagos contienen información ficticia enmascarada y referencias de demostración.
 
 ### Lectura de la notación UML
 
@@ -299,11 +301,10 @@ Los nombres evitan booleanos ambiguos. El cierre se representa con fecha/actor y
 
 | Clase | Responsabilidad |
 |---|---|
-| `Usuario` | Cuenta común; su subtipo fija un único rol. No almacena contraseñas en el modelo de negocio. |
+| `Usuario` | Cuenta común; su subtipo fija un único rol. Se vincula con Firebase por `firebaseUid`. No almacena contraseñas en el modelo de negocio. |
 | `Deportista` | Titular de solicitudes, reservas, reseñas y membresías. |
 | `CuentaEstablecimiento` | Cuenta del representante que opera un único negocio en esta versión. |
 | `Administrador` | Cuenta habilitada para validar negocios y resolver reportes. |
-| `RecuperacionAcceso` | Recuperación de un solo uso. El enlace y cambio de credencial los administra el adaptador de autenticación. |
 
 ### Catalogo
 
@@ -390,7 +391,7 @@ Los nombres evitan booleanos ambiguos. El cierre se representa con fecha/actor y
 
 | Clase | Responsabilidad |
 |---|---|
-| `ProveedorAutenticacion` | Contrato intercambiable entre mock y futuro proveedor de autenticación. |
+| `ProveedorAutenticacion` | Contrato de autenticación; lo implementa Firebase Authentication. |
 | `PasarelaPago` | Contrato de procesamiento; implementación actual simulada. |
 | `RecursosMoviles` | Fachada de recursos externos para esta vista conceptual; no convierte sensores en entidades de negocio. |
 
@@ -403,7 +404,7 @@ Una historia puede utilizar varias clases y una clase participar en varias histo
 | [HU-C01](Historias-de-usuario#hu-c01) | Registrarse como deportista | Usuario, Deportista, ServicioAutenticacion |
 | [HU-C02](Historias-de-usuario#hu-c02) | Registrar un establecimiento | CuentaEstablecimiento, Establecimiento, ValidacionEstablecimiento, ServicioAutenticacion |
 | [HU-C03](Historias-de-usuario#hu-c03) | Iniciar sesión según el rol | Usuario, ServicioAutenticacion, ProveedorAutenticacion |
-| [HU-C04](Historias-de-usuario#hu-c04) | Recuperar el acceso | RecuperacionAcceso, ServicioAutenticacion, ProveedorAutenticacion |
+| [HU-C04](Historias-de-usuario#hu-c04) | Recuperar el acceso | ServicioAutenticacion, ProveedorAutenticacion |
 | [HU-C05](Historias-de-usuario#hu-c05) | Actualizar el perfil | Usuario, ServicioAutenticacion, RecursosMoviles |
 | [HU-C06](Historias-de-usuario#hu-c06) | Cerrar sesión | ServicioAutenticacion, ProveedorAutenticacion |
 | [HU-D01](Historias-de-usuario#hu-d01) | Explorar categorías | Categoria, ActividadReservable, ServicioCatalogo |
@@ -467,7 +468,7 @@ La publicación contiene una única vista UML: el diagrama de clases completo. L
 - **Marcador y torneos:** un futuro Partido puede asociarse a Reserva; no se agregan hoy sets ni resultados.
 - **Varias sedes:** podrá extraerse Sede de Establecimiento y asociar actividades a ella. No se anticipa una interfaz fuera de las historias.
 - **Recursos compartidos:** si un salón se ofrece mediante varias actividades, hará falta RecursoFisico para revisar conflictos entre ellas. Aquí se identifica el recurso por EspacioDeportivo, sin inventario compartido complejo.
-- **Pasarela y backend reales:** exigirán contratos, persistencia y reconciliación; la versión actual usa mocks.
+- **Pasarela y backend reales:** exigirán contratos, persistencia y reconciliación. En la segunda entrega solo la autenticación y los perfiles usan Firebase (Authentication y Firestore); catálogo, reservas, pagos, transferencias, chats e invitaciones siguen simulados.
 - **Persistencia:** tipos, herencia y referencias no fijan tablas ni claves foráneas. El antiguo Modelo-de-datos y los contratos API deben sincronizarse antes de implementar esas capas.
 
 ## 17. Validación del modelo
@@ -490,6 +491,7 @@ Cuenta común; su subtipo fija un único rol. No almacena contraseñas en el mod
 ```text
 abstract class Usuario
 - id: UUID
+- firebaseUid: String {unique}
 - nombre: String
 - email: String
 - telefono: String [0..1]
@@ -524,20 +526,6 @@ Cuenta habilitada para validar negocios y resolver reportes.
 
 ```text
 class Administrador
-```
-
-#### RecuperacionAcceso
-
-Recuperación de un solo uso. El enlace y cambio de credencial los administra el adaptador de autenticación.
-
-```text
-class RecuperacionAcceso
-- id: UUID
-- tokenHash: String
-- venceEn: Instant
-- usadaEn: Instant [0..1]
-+ estaVigente(ahora: Instant): Boolean
-+ marcarUtilizada(ahora: Instant): void
 ```
 
 ### Catalogo
@@ -586,6 +574,7 @@ abstract class ActividadReservable
 - id: UUID
 - nombre: String
 - descripcion: String
+- fotos: URI [0..8] {ordered}
 - precio: Dinero
 - duracionMinutos: Integer
 - estado: EstadoPublicacion
@@ -914,8 +903,9 @@ class ComunidadPrivada
 - id: UUID
 - nombre: String
 - descripcion: String
+- foto: URI [0..1]
 - creadaEn: Instant
-+ editarDatos(nombre: String, descripcion: String): void
++ editarDatos(nombre: String, descripcion: String, foto: URI [0..1]): void
 + puedeAdministrar(usuario: Deportista): Boolean
 ```
 
@@ -1116,12 +1106,12 @@ class ServicioInteraccion
 
 #### ProveedorAutenticacion
 
-Contrato intercambiable entre mock y futuro proveedor de autenticación.
+Contrato de autenticación. En la segunda entrega lo implementa Firebase Authentication.
 
 ```text
 interface ProveedorAutenticacion
 + autenticar(email: String, clave: String): Usuario
-+ sustituirCredencial(token: String, nuevaClave: String): void
++ enviarRecuperacion(email: String): void
 + revocarSesion(): void
 ```
 
@@ -1172,3 +1162,92 @@ class FiltroBusqueda <<valor>> {
 `ServicioCatalogo.buscar(filtros)` usa el mismo criterio para lista y mapa. `RecursosMoviles.mostrarRuta(origen, destino)` distingue ambos puntos. `abrirMarcador(telefono)` abre el número, pero no ejecuta una llamada automática. Conversar desde una publicación reutiliza `ChatDirecto` y `ServicioComunidad`; no exige otra entidad ni acepta la transferencia.
 
 El modelo conceptual describe las entidades y sus relaciones; la aplicación Android implementa la interfaz del producto. La trazabilidad vincula cada historia con las responsabilidades del modelo.
+
+## 20. Implementación Android de la segunda entrega
+
+Esta sección documenta lo que la aplicación implementa en la rama `develop` del repositorio (commit `03c1599`). El diseño propuesto para la segunda entrega se contrastó con el código: donde difieren, esta sección describe lo implementado. El modelo conceptual de las secciones 1 a 19 no cambia salvo lo indicado en la sección 20.6.
+
+### 20.1 Vistas del módulo
+
+Cada vista muestra en verde las clases del código y en blanco las clases conceptuales o externas con las que se relacionan. El código fuente editable de cada una está en `diagramas/` (archivos `.puml`).
+
+**Identidad y sesión**
+
+![Identidad y sesión](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Movil-1-Identidad.png)
+
+**Ubicación, mapa y ruta**
+
+![Ubicación, mapa y ruta](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Movil-2-Ubicacion-y-ruta.png)
+
+**Brújula y sensores**
+
+![Brújula y sensores](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Movil-3-Brujula.png)
+
+**Fotografías, notificaciones y comunidades**
+
+![Fotografías, notificaciones y comunidades](https://raw.githubusercontent.com/wiki/PUJ-ICM-1131/Sporthub/diagramas/SportHub-Movil-4-Fotos-y-avisos.png)
+
+### 20.2 Correspondencia entre el modelo y el código
+
+| Modelo conceptual | Código | Observación |
+|---|---|---|
+| `Usuario`, `Deportista`, `CuentaEstablecimiento`, `Administrador` | `Cuenta` y `Rol` | El rol es un valor (`DEPORTISTA`, `ESTABLECIMIENTO`, `ADMINISTRADOR`) en lugar de una subclase. `Cuenta.uid` corresponde a `Usuario.firebaseUid`. |
+| `Establecimiento` | `Negocio` | Conserva latitud y longitud; su estado es `VALIDADO`, `PENDIENTE` o `RECHAZADO`. |
+| `ActividadReservable`, `EspacioDeportivo`, `ClaseGrupal` | `Actividad` y `TipoActividad` | La modalidad es `ESPACIO` o `CLASE`. Una actividad admite hasta 8 fotografías y la primera es la portada. |
+| `Ubicacion` | `Coordenada` | `Origen` y `PosicionActual` representan el punto de partida y la lectura del dispositivo. |
+| Ruta del diseño propuesto | `Trayecto` y `ModoViaje` | Los modos son `CAMINANDO`, `BICICLETA` y `CARRO`. |
+| `FiltroBusqueda` | `CriteriosBusqueda` y `Filtros` | Categoría, precio máximo y radio (2, 5, 10 o 20 km). |
+| `CheckIn.foto` | `Reserva.llegada` y `Reserva.fotoLlegada` | La fotografía de llegada es opcional. |
+| `ComunidadPrivada`, `InvitacionComunidad` | `Comunidad`, `Comunidades`, `InvitacionComunidad` y `EstadoInvitacion` | La invitación pasa de `PENDIENTE` a `ACEPTADA` o `RECHAZADA`; solo la responde la persona invitada y una sola vez. |
+| `Notificacion` | `Notificacion` y `Notificaciones` | Los avisos se muestran dentro de la aplicación y como notificaciones del sistema. |
+| `ProveedorAutenticacion` | `Autenticacion` | Se apoya en Firebase Authentication. |
+| `RecursosMoviles` | `RastreadorUbicacion`, `SensoresBrujula`, `SelectorFoto`, `FotosLocales`, `AvisosSistema` y `PermisoSistema` | El contrato conceptual se reparte entre componentes pequeños. |
+
+### 20.3 Diferencias respecto al diseño propuesto
+
+| Diseño propuesto | Implementación final |
+|---|---|
+| `AutenticacionViewModel` | Objeto `Autenticacion`, `SesionViewModel` y un ViewModel por pantalla de acceso (`LoginViewModel`, `RegistroDeportistaViewModel`, `RegistroEstablecimientoViewModel`, `RecuperarViewModel`). |
+| `MapaViewModel` | Objetos `Ubicacion`, `Trayectos` y `Filtros`, que exponen `StateFlow` a `MapaScreen` y `RutaScreen`. |
+| `BrujulaViewModel` | Clase `SensoresBrujula` con su `EstadoSensores`, usada desde `BrujulaScreen`. |
+| `FotosViewModel` | Objeto `FotosLocales` y el componente `SelectorFoto`. |
+| `LecturaUbicacion` | `PosicionActual`, con instante, precisión y la regla `esFiable`. |
+| `Ruta` y `ModoRuta` con un solo valor `A_PIE` | `Trayecto` y `ModoViaje` con tres modos. |
+| `EstadoSeguimiento` y `EstadoPermisoUbicacion` | No existen como clases. El estado vive en los `StateFlow` de `Ubicacion` y `Trayectos`, y los permisos se consultan con Accompanist en los componentes de pantalla. |
+| `EstadoOrientacion` | `EstadoSensores`. El rumbo hacia el destino se calcula en `BrujulaScreen` con `CalculosBrujula`. |
+| Rol almacenado sin autorización de servidor | El perfil y el rol se guardan en Cloud Firestore y las reglas impiden crear administradores o cambiar el rol desde la aplicación. |
+
+### 20.4 Qué es real y qué es simulado
+
+| Componente | Estado en la segunda entrega |
+|---|---|
+| Registro, acceso, restauración de sesión, cierre de sesión y recuperación de acceso por correo | Reales, con Firebase Authentication. |
+| Perfil y rol de cada cuenta | Reales, en la colección `usuarios/{uid}` de Cloud Firestore. La aplicación escucha esa colección para mantener la lista de cuentas que usan contactos, chats, comunidades e invitaciones. |
+| Mapa y rutas | Reales con Mapbox cuando hay token público; sin token se muestra un mapa simplificado y la ruta es una línea recta estimada (`Trayecto.estimado`). |
+| Posición, brújula, cámara, galería y notificaciones del sistema | Reales, con los servicios del dispositivo. |
+| Catálogo, reservas, pagos, reembolsos, transferencias, chats, comunidades, invitaciones, reseñas, reportes y lista de avisos | Simulados con datos de demostración que viven en memoria. |
+| Fotografías | Se guardan en el almacenamiento privado de la aplicación y no se suben a ningún servidor. |
+
+### 20.5 Permisos
+
+| Recurso | Permiso | Cuándo se solicita y qué ocurre si se deniega |
+|---|---|---|
+| Ubicación | `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION` | `PermisoSistema` lo solicita al entrar al mapa, a la ruta y a la brújula. Mapa y ruta aceptan ubicación aproximada o precisa; la brújula exige la precisa. Si se deniega, se descarta la posición y con el mapa de Mapbox el origen puede marcarse manualmente. Un botón de ajustes lleva a la configuración de la aplicación, o a la de ubicación si el servicio está apagado. |
+| Cámara | `CAMERA` | `SelectorFoto` lo solicita al elegir la cámara, explica el motivo si hace falta y, si la denegación se recuerda, ofrece abrir los ajustes. |
+| Galería | Ninguno | Se usa el Photo Picker del sistema, limitado a imágenes. |
+| Notificaciones | `POST_NOTIFICATIONS` (Android 13 o superior) | Se solicita una vez al iniciar sesión. Sin permiso, los avisos siguen disponibles dentro de la aplicación. |
+| Acelerómetro y magnetómetro | Ninguno | Si falta alguno, la brújula informa que los sensores no están disponibles y no muestra rumbo. |
+
+La posición se actualiza solo mientras la pantalla está visible: `SeguimientoUbicacion` inicia las actualizaciones al reanudar y las detiene al pausar o salir. `SensoresBrujula` también libera sus listeners al pausar.
+
+### 20.6 Cambios al modelo conceptual en la versión 1.3
+
+- `Usuario` añade `firebaseUid`, único.
+- Se retira `RecuperacionAcceso`: Firebase envía el correo de recuperación y el modelo no conserva tokens. El contrato `ProveedorAutenticacion` pasa de `sustituirCredencial` a `enviarRecuperacion`.
+- `ActividadReservable` añade `fotos`, hasta 8 en orden; la primera es la portada.
+- `ComunidadPrivada` añade `foto` opcional y `editarDatos` la recibe.
+- El modelo pasa de 39 a 38 clases de dominio y valores.
+
+### 20.7 Pruebas automáticas
+
+El proyecto incluye pruebas unitarias en `app/src/test`: `CalculosBrujulaTest` (cálculo de ángulos y rumbo), `GeoTest` (distancias, trazado y vigencia de la ruta), `PosicionActualTest` (lecturas fiables y rumbo según la posición) e `InvitacionComunidadTest` (aceptar, rechazar y responder una sola vez).

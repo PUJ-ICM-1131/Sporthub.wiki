@@ -1,0 +1,103 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #526277
+skinparam classBorderColor #334E68
+skinparam classBackgroundColor #F3F8FC
+skinparam classFontColor #17324D
+skinparam packageBorderColor #9CAFC0
+skinparam packageBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFF8E6
+skinparam noteBorderColor #D3AD56
+hide empty members
+
+
+title SportHub | Implementación Android · Brújula y sensores
+
+class EstadoSensores <<estado temporal>> #D9F2E3 {
+  + acelerometroDisponible: Boolean
+  + magnetometroDisponible: Boolean
+  + activo: Boolean
+  + azimut: Float [0..1]
+  + precisionBaja: Boolean
+  + lecturaValida: Boolean
+}
+class SensoresBrujula <<SensorEventListener>> #D9F2E3 {
+  + estado: StateFlow<EstadoSensores>
+  + iniciar(rotacionPantalla: Int): void
+  + actualizarRotacion(nueva: Int): void
+  + detener(): void
+  + revisarVigencia(): void
+}
+class CalculosBrujula <<object>> #D9F2E3 {
+  + normalizar(grados: Float): Float
+  + diferencia(destino: Float, actual: Float): Float
+  + suavizar(anterior: Float, nuevo: Float): Float
+  + rumbo(latitud: Double, longitud: Double, destinoLatitud: Double, destinoLongitud: Double): Float
+}
+class BrujulaScreen <<Compose>> #D9F2E3
+class "Ubicacion (object)" as UbicacionEstado <<object>> #D9F2E3 {
+  + posicionActual: StateFlow<PosicionActual [0..1]>
+  + origen: StateFlow<Origen>
+  + origenDefinido: StateFlow<Boolean>
+  + destino: StateFlow<String [0..1]>
+  + actualizarPosicion(latitud: Double, longitud: Double, instante: Long, precisionMetros: Float [0..1]): void
+  + borrarPosicion(): void
+  + marcarOrigen(latitud: Double, longitud: Double): void
+  + fijarDestino(negocioId: String [0..1]): void
+  + distanciaKm(origen: Origen, lat: Double, lng: Double): Double
+  + rumboGrados(origen: Origen, lat: Double, lng: Double): Double
+}
+class PosicionActual <<valor>> #D9F2E3 {
+  + latitud: Double
+  + longitud: Double
+  + instante: Long
+  + precisionMetros: Float [0..1]
+  + esFiable(ahora: Long): Boolean
+}
+class Origen <<valor>> #D9F2E3 {
+  + nombre: String
+  + latitud: Double
+  + longitud: Double
+  + esPosicionActual: Boolean
+}
+class PermisoSistema <<Compose>> #D9F2E3 {
+  + solicitarAlEntrar: Boolean
+  + exigirPrecisa: Boolean
+}
+class SeguimientoUbicacion <<Compose>> #D9F2E3
+class RutaScreen <<Compose>> #D9F2E3
+class SensorManager <<API del dispositivo>>
+class Establecimiento
+UbicacionEstado --> "0..1" PosicionActual
+UbicacionEstado --> "1" Origen
+PermisoSistema ..> UbicacionEstado : borra la posición si se deniega
+RutaScreen ..> SeguimientoUbicacion
+RutaScreen ..> PermisoSistema
+RutaScreen ..> UbicacionEstado : origen y destino
+RutaScreen ..> BrujulaScreen : abre
+BrujulaScreen ..> SeguimientoUbicacion
+BrujulaScreen ..> PermisoSistema : exige ubicación precisa
+BrujulaScreen ..> UbicacionEstado : posición actual
+BrujulaScreen ..> SensoresBrujula
+BrujulaScreen ..> CalculosBrujula
+BrujulaScreen ..> Establecimiento : destino
+SensoresBrujula --> "1" EstadoSensores : expone
+SensoresBrujula ..> SensorManager : acelerómetro y magnetómetro
+note right of PosicionActual
+Fiable si tiene 30 s o menos de antigüedad y precisión de 50 m o menos.
+RastreadorUbicacion pide actualizaciones cada 2 s o 3 m solo con permiso y
+pantalla visible; el origen manual solo se marca si no hay posición real.
+end note
+note right of SensoresBrujula
+Acelerómetro y magnetómetro con getRotationMatrix y remapCoordinateSystem
+según la rotación de pantalla. Sin ambos sensores o sin lectura vigente
+(más de 2 s) no se muestra rumbo. La declinación se aplica en BrujulaScreen.
+end note
+@enduml

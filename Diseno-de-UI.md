@@ -39,3 +39,16 @@ La transferencia cambia el titular únicamente después del flujo de aprobación
 El panel **Opciones de demostración** permite seleccionar cuentas, ajustar el reloj, simular fallos y reiniciar datos. **Historias en esta vista** permite consultar la relación de la pantalla con las [historias de usuario](Historias-de-usuario).
 
 Los permisos móviles, servicios externos y operaciones financieras utilizan simulaciones en el prototipo. Los scripts Node.js verifican reglas y escenarios en un entorno simulado; la validación nativa corresponde a la aplicación Android.
+
+## Aplicación Android: pantallas de la segunda entrega
+
+| Pantalla | Función |
+|---|---|
+| Mapa | Establecimientos validados sobre un mapa de Mapbox, con rango de búsqueda desde la posición actual o desde un origen marcado manualmente. |
+| Ruta | Recorrido hasta el establecimiento a pie, en bicicleta o en carro, con distancia y duración. Sin token de Mapbox, o sin respuesta, se muestra una línea recta estimada. |
+| Brújula | Flecha que apunta hacia el establecimiento con el acelerómetro y el magnetómetro. Requiere ubicación precisa y avisa si falta un sensor o una lectura. |
+| Selector de fotografía | Cámara o galería para el perfil, las comunidades, los servicios y la llegada a una reserva. |
+| Carrusel de fotos | Varias fotografías por servicio, con la primera como portada. |
+| Notificaciones | Lista de avisos dentro de la aplicación y notificaciones del sistema cuando el permiso está concedido. |
+
+Los permisos de ubicación, cámara y notificaciones se solicitan al entrar a la función que los necesita y la aplicación sigue disponible si se deniegan. El detalle está en la sección 20 del [diagrama de clases](Diagrama-de-clases).
