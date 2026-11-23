@@ -18,7 +18,7 @@ La interfaz no determina por sí sola la elegibilidad: aprobación y pago vuelve
 
 ## Evolución
 
-Marcador y torneos podrán añadirse como módulos asociados al catálogo o las reservas sin cambiar el rol de las cuentas ni mezclar sus estados con los de pago. Para la segunda entrega se eligieron Firebase (Authentication y Firestore) y Mapbox; en la entrega final todos los datos pasaron a Firestore. Con el plan Blaze, la lógica de pagos y la emisión de avisos podrían moverse a Cloud Functions y las notificaciones a Firebase Cloud Messaging. Los tres integrantes de Sportec participan como desarrolladores.
+Marcador y torneos podrán añadirse como módulos asociados al catálogo o las reservas sin cambiar el rol de las cuentas ni mezclar sus estados con los de pago. Para la segunda entrega se eligieron Firebase (Authentication y Firestore) y Mapbox; en la entrega final todos los datos pasaron a Firestore. Con el plan Blaze, la lógica de pagos y la emisión de avisos podrían moverse a Cloud Functions y las notificaciones a Firebase Cloud Messaging. Los cuatro integrantes de Sportec participan como desarrolladores.
 
 ## Implementación Android
 

@@ -77,14 +77,13 @@ Cada cuenta tiene un único rol y una interfaz correspondiente. Un deportista ne
 | Diego Fernando Zabala | Desarrollador |
 | Juan Carlos Santamaria | Desarrollador |
 | Diego Alejandro Negro | Desarrollador |
+| Juan Sebastian Velasquez | Desarrollador |
 
-Los tres integrantes participan como desarrolladores. La distribución de tareas se documentará conforme avance el proyecto.
+Los cuatro integrantes participan como desarrolladores. La distribución de tareas de la entrega final está en [Entrega final](Entrega-final).
 
 ## Enfoque de desarrollo
 
-La aplicación utiliza **Kotlin con Jetpack Compose y Material 3 en Android**, con separación entre interfaz, lógica y datos. La aplicación utiliza datos de demostración y mocks de autenticación y backend.
-
-Las integraciones de servidor se definirán en una etapa posterior. El prototipo y la aplicación Android están desarrollados con interfaces y flujos que utilizan datos simulados.
+La aplicación utiliza **Kotlin con Jetpack Compose y Material 3 en Android**, con separación entre interfaz, lógica y datos. La autenticación usa Firebase Authentication y todos los datos (catálogo, reservas, chats, comunidades, avisos y encuentros) se guardan en Cloud Firestore y se sincronizan en tiempo real entre usuarios. Los mapas y rutas usan Mapbox. Los pagos y reembolsos son simulados. El prototipo web conserva datos de demostración.
 
 El marcador deportivo y los torneos quedan como ampliaciones futuras. Se procurará separar las responsabilidades de cuentas, actividades y reservas para facilitar su incorporación, sin incluir sus pantallas en el alcance actual.
 

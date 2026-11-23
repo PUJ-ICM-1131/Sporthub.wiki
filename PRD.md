@@ -1,6 +1,6 @@
 # Especificación del producto · SportHub
 
-SportHub conecta a adultos de 18 años en adelante con actividades deportivas y de bienestar. Inicia en Bogotá y organiza la oferta por ciudad y ubicación para poder extenderse. El equipo Sportec está integrado por Diego Fernando Zabala, Juan Carlos Santamaria y Diego Alejandro Negro, todos desarrolladores.
+SportHub conecta a adultos de 18 años en adelante con actividades deportivas y de bienestar. Inicia en Bogotá y organiza la oferta por ciudad y ubicación para poder extenderse. El equipo Sportec está integrado por Diego Fernando Zabala, Juan Carlos Santamaria, Diego Alejandro Negro y Juan Sebastian Velasquez, todos desarrolladores.
 
 ## Objetivo y alcance
 
