@@ -1,6 +1,6 @@
 # Diagrama de clases · SportHub
 
-**Versión:** 1.3 · Modelo conceptual de las 57 historias, actualizado con la implementación Android de la segunda entrega (rama `develop`).
+**Versión:** 1.4 · Modelo conceptual de las 57 historias, actualizado con la implementación Android de la entrega final (rama `develop`, commit `8fddf86`).
 
 **Equipo:** Sportec. **Nivel:** dominio y responsabilidades de aplicación; modelo conceptual independiente del esquema de almacenamiento y del código de interfaz.
 
@@ -8,7 +8,7 @@
 
 El modelo representa usuarios, actividades, solicitudes, reservas, horarios y comunicación. Distingue la fila de solicitudes, los plazos de pago, los reintentos, las transferencias y las comunidades privadas.
 
-El modelo contiene **38 clases de dominio y objetos de valor**, más una vista separada con **7 servicios de aplicación y 3 interfaces externas**. Estas clases no equivalen a pantallas ni a tablas obligatorias. Se publica el diagrama de clases completo y cuatro vistas de módulo con la implementación Android de la segunda entrega (sección 20). Los servicios de aplicación se explican en el texto.
+El modelo contiene **38 clases de dominio y objetos de valor**, más una vista separada con **7 servicios de aplicación y 3 interfaces externas**. Estas clases no equivalen a pantallas ni a tablas obligatorias. Se publica el diagrama de clases completo, cuatro vistas de módulo con la implementación Android de la segunda entrega (sección 20) y dos vistas de la entrega final multiusuario (sección 21). Los servicios de aplicación se explican en el texto.
 
 La revisión traza las **57 historias** a clases o servicios. No se agrega marcador ni torneos. Las decisiones de estructura UML son propuestas de diseño derivadas de los requisitos, no decisiones nuevas sobre quién puede reservar, pagar o recibir devoluciones.
 
@@ -1219,6 +1219,8 @@ Cada vista muestra en verde las clases del código y en blanco las clases concep
 
 ### 20.4 Qué es real y qué es simulado
 
+> En la entrega final los datos simulados de esta tabla pasaron a Cloud Firestore; ver la sección 21.3.
+
 | Componente | Estado en la segunda entrega |
 |---|---|
 | Registro, acceso, restauración de sesión, cierre de sesión y recuperación de acceso por correo | Reales, con Firebase Authentication. |
@@ -1251,3 +1253,232 @@ La posición se actualiza solo mientras la pantalla está visible: `SeguimientoU
 ### 20.7 Pruebas automáticas
 
 El proyecto incluye pruebas unitarias en `app/src/test`: `CalculosBrujulaTest` (cálculo de ángulos y rumbo), `GeoTest` (distancias, trazado y vigencia de la ruta), `PosicionActualTest` (lecturas fiables y rumbo según la posición) e `InvitacionComunidadTest` (aceptar, rechazar y responder una sola vez).
+
+## 21. Implementación de la entrega final (multiusuario)
+
+Esta sección documenta las clases que la entrega final agrega en la rama `develop` (commit `8fddf86`). Las secciones 1 a 20 siguen vigentes salvo lo indicado en 21.3 y 21.5. Las vistas se escriben en Mermaid y GitHub las dibuja en la página; como en la sección 20, cada vista muestra las clases del código y las externas con las que se relacionan.
+
+### 21.1 Vista: datos en la nube y sincronización
+
+```mermaid
+classDiagram
+    direction LR
+    class Nube {
+        <<object>>
+        +db FirebaseFirestore
+        +errores SharedFlow~String~
+        +uid() String
+        +escribir(escrituras) void
+        +agrupar(condiciones, silencioso, bloque) T
+        +confirmarOperacion(bloque) T
+        +ejecutar(mensaje, bloque) void
+    }
+    class Escritura {
+        <<sealed>>
+    }
+    class Crear
+    class Mezclar
+    class Actualizar
+    class Borrar
+    class Condicion {
+        <<sealed>>
+        +ruta String
+    }
+    class Igual {
+        +campo String
+        +esperado Any
+    }
+    class Menor {
+        +campo String
+        +limite Long
+    }
+    class ConflictoException
+    class Sincronizacion {
+        <<object>>
+        +iniciar(scope, cuenta) void
+        +reiniciar() void
+        +detener() void
+    }
+    class Mapeos {
+        <<object>>
+        +negocio(doc) Negocio
+        +actividad(doc) Actividad
+        +solicitud(doc) Solicitud
+        +reserva(doc) Reserva
+        +pago(doc) Pago
+        +transferencia(doc) TransferenciaLeida
+        +mapa(modelo) Map
+    }
+    class FotosRemotas {
+        <<object>>
+        +version StateFlow~Int~
+        +iniciar(context) void
+        +subir(uri, reservaId) String
+        +subirTodas(uris) List~String~
+        +resolver(referencia) String
+        +esReferencia(valor) Boolean
+    }
+    class Semilla {
+        <<object>>
+        +cargarSiHaceFalta(scope, cuenta) void
+    }
+    class SesionViewModel
+    class Almacenes {
+        <<domain>>
+        Reservas, Transferencias, Mensajes
+        Comunidades, Notificaciones, Resenas
+        Reportes, Negocios
+    }
+    class CloudFirestore {
+        <<Firebase>>
+    }
+    Escritura <|-- Crear
+    Escritura <|-- Mezclar
+    Escritura <|-- Actualizar
+    Escritura <|-- Borrar
+    Condicion <|-- Igual
+    Condicion <|-- Menor
+    Nube ..> Escritura : confirma en lote
+    Nube ..> Condicion : verifica en transacción
+    Nube ..> ConflictoException : lanza
+    SesionViewModel --> Sincronizacion : inicia y detiene
+    SesionViewModel --> Semilla : administrador
+    Sincronizacion --> Mapeos : documento a modelo
+    Sincronizacion --> Almacenes : carga StateFlow
+    Almacenes --> Nube : escriben
+    Almacenes --> Mapeos : modelo a documento
+    Almacenes --> FotosRemotas : fotos compartidas
+    Nube --> CloudFirestore
+    Sincronizacion --> CloudFirestore : listeners por rol
+    FotosRemotas --> CloudFirestore : fotos y fotosPrivadas
+```
+
+### 21.2 Vista: encuentros y posición en tiempo real
+
+```mermaid
+classDiagram
+    direction LR
+    class Encuentros {
+        <<object>>
+        +SEGUNDOS_EN_VIVO = 60
+        +SEGUNDOS_VIGENCIA = 300
+        +idDe(origenId) String
+        +abrir(origenTipo, origenId) String
+        +observar(id) Flow~Encuentro~
+        +observarPosiciones(id, sesion, participantes) Flow~List~
+        +publicarPosicion(id, sesion, lat, lng, precision) void
+        +dejarDeCompartir(id, sesion) void
+        +proponerPunto(id, lat, lng) void
+        +finalizar(id) void
+    }
+    class Encuentro {
+        +id String
+        +origenTipo OrigenEncuentro
+        +origenId String
+        +creadorId String
+        +estado EstadoEncuentro
+        +punto PuntoReunion
+        +sesion String
+    }
+    class PosicionCompartida {
+        +uid String
+        +latitud Double
+        +longitud Double
+        +precisionMetros Float
+        +actualizadaEn Long
+        +enVivo(ahora) Boolean
+        +vigente(ahora) Boolean
+    }
+    class PuntoReunion {
+        +latitud Double
+        +longitud Double
+        +autorId String
+    }
+    class OrigenEncuentro {
+        <<enumeration>>
+        CHAT
+        COMUNIDAD
+    }
+    class EstadoEncuentro {
+        <<enumeration>>
+        ABIERTO
+        FINALIZADO
+    }
+    class LogicaEncuentro {
+        <<object>>
+        +lecturaUtil(posicion, ahora, ubicacionActiva) Boolean
+        +debePublicar(...) Boolean
+        +estado(posicion, ahora) EstadoPosicion
+        +visibles(...) List
+        +puedeFinalizar(encuentro, usuarioId, adminComunidad) Boolean
+    }
+    class EstadoPosicion {
+        <<enumeration>>
+        EN_VIVO
+        DESACTUALIZADA
+        VENCIDA
+    }
+    class AccesoEncuentros {
+        <<object>>
+        +permite(rol, activa, usuarioId, miembros, comunidad, deportistas) Boolean
+        +puedeEntrar(origenId, usuarioId) Boolean
+    }
+    class EncontrarnosScreen {
+        <<Compose>>
+    }
+    class RastreadorUbicacion
+    class MapaMapbox {
+        <<Compose>>
+    }
+    class Notificaciones {
+        <<object>>
+    }
+    Encuentro --> OrigenEncuentro
+    Encuentro --> EstadoEncuentro
+    Encuentro --> "0..1" PuntoReunion
+    Encuentros ..> Encuentro : observa
+    Encuentros ..> PosicionCompartida : publica y observa
+    LogicaEncuentro ..> EstadoPosicion
+    EncontrarnosScreen --> Encuentros
+    EncontrarnosScreen --> LogicaEncuentro
+    EncontrarnosScreen --> AccesoEncuentros
+    EncontrarnosScreen --> RastreadorUbicacion : posición propia
+    EncontrarnosScreen --> MapaMapbox : marcadores con nombre
+    EncontrarnosScreen --> Notificaciones : aviso del punto
+```
+
+### 21.3 Qué es real y qué es simulado en la entrega final
+
+| Componente | Estado |
+|---|---|
+| Registro, acceso, sesión y recuperación por correo | Reales, con Firebase Authentication. |
+| Catálogo, solicitudes, reservas, pagos, reembolsos, transferencias, chats, comunidades, invitaciones, reseñas, reportes y avisos | Reales y compartidos entre usuarios, en Cloud Firestore con escucha en tiempo real. `DatosMock` ya no es la fuente de datos. |
+| Posición compartida entre participantes | Real, en `encuentros/{id}/sesiones/{sesion}/posiciones/{uid}`. |
+| Notificaciones | Reales entre usuarios: el aviso se guarda en Firestore para el destinatario y su dispositivo lo muestra como notificación del sistema. Sin FCM: no llegan con la aplicación cerrada del todo. |
+| Fotografías | Compartidas en las colecciones `fotos` y `fotosPrivadas` (comprimidas a menos de 700 KB) y con caché en el almacenamiento privado. |
+| Mapa y rutas | Mapbox con token; sin token, mapa simplificado y ruta estimada en línea recta. |
+| Pagos y reembolsos | Simulados: no hay pasarela ni dinero real. |
+
+### 21.4 Correspondencia entre el modelo y el código
+
+| Modelo conceptual | Código | Observación |
+|---|---|---|
+| `Conversacion`, `Mensaje` | Colección `chats/{id}/mensajes` y almacén `Mensajes` | El chat individual usa el id `uidMenor_uidMayor`; el de comunidad, el id de la comunidad. |
+| `Notificacion` | Colección `notificaciones` y almacén `Notificaciones` | `usuarioId` es el destinatario y `autorId` quien origina el evento. |
+| Cupos de `HorarioDisponible` (invariantes de la sección 10) | Colección `ocupacion` y condiciones `Igual` y `Menor` de `Nube` | La consistencia ante operaciones concurrentes que pedía la sección 10 se resuelve con transacciones y reglas. |
+| Turnos de `Transferencia` | Campo `version` y colección `autorizacionesTransferencia` | Detectan cambios concurrentes y autorizan el cambio de titular. |
+| `CheckIn.foto` | Colección `fotosPrivadas` | Solo la leen el titular de la reserva y el establecimiento. |
+| `ProveedorAutenticacion` y persistencia | `Autenticacion`, `Nube`, `Sincronizacion` y `firestore.rules` | Las reglas comprueban rol, dueño, miembro y estados válidos en el servidor. |
+| Nuevo: encuentro entre participantes | `Encuentro`, `PosicionCompartida`, `PuntoReunion`, `Encuentros` y `AccesoEncuentros` | Ver 21.5. |
+
+### 21.5 Cambios al modelo conceptual en la versión 1.4
+
+- Se agrega **`Encuentro`**, asociado a una `Conversacion` individual o a una `ComunidadPrivada` (0..1 encuentro por cada una). Tiene estado `ABIERTO` o `FINALIZADO`, un creador, una sesión vigente y 0..1 `PuntoReunion`.
+- Se agrega **`PosicionCompartida`**: una por participante y por sesión, sin historial de desplazamiento. Existe solo mientras esa persona comparte; está en vivo durante 60 s y deja de mostrarse a los 300 s.
+- Se agrega el valor **`PuntoReunion`** (latitud, longitud y autor). Cualquier participante lo reemplaza.
+- Invariantes nuevos: solo participan deportistas activos que pertenezcan al chat o a la comunidad; finaliza el encuentro quien lo abrió o el administrador de la comunidad; al finalizar, las posiciones dejan de ser legibles.
+- El resto del modelo (38 clases de la sección 1) no cambia. Con estas tres clases, el modelo queda en 41 clases de dominio y valores.
+
+### 21.6 Pruebas automáticas
+
+Además de las pruebas de la sección 20.7, el proyecto incluye `LogicaEncuentroTest`, `AccesoEncuentrosTest`, `PosicionCompartidaTest`, `DestinoNotificacionTest`, `LogicaReservasTest`, `CoincidenciaContactosTest` y `CopiaFotoTest`, para un total de 75 pruebas unitarias. `tools/reglas` contiene 42 pruebas de `firestore.rules` en el emulador de Firestore.

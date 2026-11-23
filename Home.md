@@ -15,11 +15,12 @@ SportHub es un proyecto académico de aplicación Android del equipo **Sportec**
 | [Diagrama de clases](Diagrama-de-clases) | Clases, relaciones y multiplicidades del modelo |
 | [Diseño de interfaz](Diseno-de-UI) | Vistas por rol, interacción y descarga del prototipo |
 | [Lean Canvas](Lean-Canvas) | Síntesis de la propuesta de producto |
+| [Entrega final](Entrega-final) | Implementación multiusuario, tiempo real, notificaciones, guion de la demo y limitaciones |
 | [Componentes del proyecto](Entregables) | Documentación, prototipo y aplicación Android |
 
 ## Aplicación e interfaces
 
-SportHub cuenta con un prototipo navegable y una aplicación Android desarrollada con interfaces y navegación por rol. La autenticación usa Firebase y los perfiles viven en Cloud Firestore; el resto de los servicios de backend utiliza mocks y los pagos y reembolsos son simulados.
+SportHub cuenta con un prototipo navegable y una aplicación Android desarrollada con interfaces y navegación por rol. La autenticación usa Firebase y todos los datos (catálogo, reservas, chats, comunidades, avisos y encuentros) viven en Cloud Firestore y se sincronizan en tiempo real entre usuarios. Los pagos y reembolsos son simulados.
 
 Esta wiki describe el producto, sus reglas de negocio, historias de usuario y modelo de clases. Consulta los [componentes del proyecto](Entregables).
 
